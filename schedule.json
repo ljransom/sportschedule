@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T20:58:29.615106Z",
+  "generated_at_utc": "2026-12-21T21:17:08.606287Z",
   "window_utc": {
     "start": "2026-12-21",
     "end": "2026-12-27"
@@ -9,11 +9,95 @@
     "Premier League": "https://github.com/openfootball/football.json",
     "NFL": "https://github.com/nflverse/nfldata",
     "Formula 1": "https://api.jolpi.ca/docs/",
-    "MotoGP": "https://github.com/robschmitt/MotoGP-API"
+    "MotoGP": "https://github.com/robschmitt/MotoGP-API",
+    "NASCAR Cup Series": "https://www.nascar.com/",
+    "UFC": "https://www.espn.com/mma/league/_/name/ufc",
+    "NHL": "https://www.nhl.com/",
+    "NBA": "https://www.espn.com/nba/"
   },
   "partial_fallback": false,
   "failed_leagues": [],
   "events": [
+    {
+      "id": "espn:nba:401910154",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Oklahoma City Thunder at Atlanta Hawks",
+      "date_utc": "2026-12-21",
+      "time_utc": "00:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910155",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "San Antonio Spurs at New Orleans Pelicans",
+      "date_utc": "2026-12-21",
+      "time_utc": "00:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020581",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Nashville Predators @ New Jersey Devils",
+      "date_utc": "2026-12-21",
+      "time_utc": "00:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020582",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "New York Rangers @ New York Islanders",
+      "date_utc": "2026-12-21",
+      "time_utc": "00:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020583",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Anaheim Ducks @ Edmonton Oilers",
+      "date_utc": "2026-12-21",
+      "time_utc": "00:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910156",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Detroit Pistons at Boston Celtics",
+      "date_utc": "2026-12-21",
+      "time_utc": "01:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910157",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Golden State Warriors at Milwaukee Bucks",
+      "date_utc": "2026-12-21",
+      "time_utc": "01:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020584",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Seattle Kraken @ Colorado Avalanche",
+      "date_utc": "2026-12-21",
+      "time_utc": "01:00:00",
+      "status": "FT",
+      "thumb": null
+    },
     {
       "id": "nfl:2026_15_DET_MIN",
       "sport": "NFL",
@@ -25,12 +109,462 @@
       "thumb": null
     },
     {
+      "id": "espn:nba:401910158",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Indiana Pacers at LA Clippers",
+      "date_utc": "2026-12-21",
+      "time_utc": "03:00:00",
+      "status": "FT",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020585",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Washington Capitals @ Toronto Maple Leafs",
+      "date_utc": "2026-12-21",
+      "time_utc": "19:00:00",
+      "status": "LIVE",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910159",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Philadelphia 76ers at Charlotte Hornets",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910160",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "New York Knicks at Cleveland Cavaliers",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910161",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Sacramento Kings at Orlando Magic",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020586",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "St. Louis Blues @ Florida Panthers",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020587",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Columbus Blue Jackets @ Philadelphia Flyers",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910162",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Portland Trail Blazers at Brooklyn Nets",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910163",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Chicago Bulls at Miami Heat",
+      "date_utc": "2026-12-22",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910164",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Phoenix Suns at Minnesota Timberwolves",
+      "date_utc": "2026-12-22",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910165",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Memphis Grizzlies at New Orleans Pelicans",
+      "date_utc": "2026-12-22",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910166",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Milwaukee Bucks at San Antonio Spurs",
+      "date_utc": "2026-12-22",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "nfl:2026_15_NE_KC",
       "sport": "NFL",
       "league": "NFL",
       "title": "New England Patriots @ Kansas City Chiefs",
       "date_utc": "2026-12-22",
       "time_utc": "01:15:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020588",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Utah Mammoth @ Vancouver Canucks",
+      "date_utc": "2026-12-22",
+      "time_utc": "02:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910167",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Indiana Pacers at Los Angeles Lakers",
+      "date_utc": "2026-12-22",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020589",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Carolina Hurricanes @ Vegas Golden Knights",
+      "date_utc": "2026-12-22",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910168",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Denver Nuggets at LA Clippers",
+      "date_utc": "2026-12-22",
+      "time_utc": "03:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910169",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Toronto Raptors at Washington Wizards",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020590",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "St. Louis Blues @ Tampa Bay Lightning",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020591",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Boston Bruins @ New York Islanders",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020592",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "New Jersey Devils @ New York Rangers",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020593",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Buffalo Sabres @ Pittsburgh Penguins",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020594",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Montréal Canadiens @ Columbus Blue Jackets",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020595",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Toronto Maple Leafs @ Detroit Red Wings",
+      "date_utc": "2026-12-23",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910170",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Detroit Pistons at Oklahoma City Thunder",
+      "date_utc": "2026-12-23",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020596",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Winnipeg Jets @ Nashville Predators",
+      "date_utc": "2026-12-23",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020597",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Calgary Flames @ Dallas Stars",
+      "date_utc": "2026-12-23",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020598",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Los Angeles Kings @ Minnesota Wild",
+      "date_utc": "2026-12-23",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020600",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Vegas Golden Knights @ Anaheim Ducks",
+      "date_utc": "2026-12-23",
+      "time_utc": "02:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020599",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "San Jose Sharks @ Seattle Kraken",
+      "date_utc": "2026-12-23",
+      "time_utc": "02:40:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910171",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Dallas Mavericks at Golden State Warriors",
+      "date_utc": "2026-12-23",
+      "time_utc": "03:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910172",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Detroit Pistons at Atlanta Hawks",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910173",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Charlotte Hornets at Orlando Magic",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910174",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Cleveland Cavaliers at Washington Wizards",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910175",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Portland Trail Blazers at Boston Celtics",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910176",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "San Antonio Spurs at Brooklyn Nets",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910177",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Chicago Bulls at Miami Heat",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910178",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Utah Jazz at New York Knicks",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910179",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Houston Rockets at Philadelphia 76ers",
+      "date_utc": "2026-12-24",
+      "time_utc": "00:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910180",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Toronto Raptors at Memphis Grizzlies",
+      "date_utc": "2026-12-24",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910181",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Minnesota Timberwolves at Milwaukee Bucks",
+      "date_utc": "2026-12-24",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910182",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Oklahoma City Thunder at New Orleans Pelicans",
+      "date_utc": "2026-12-24",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910183",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Indiana Pacers at Phoenix Suns",
+      "date_utc": "2026-12-24",
+      "time_utc": "02:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910184",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Denver Nuggets at Los Angeles Lakers",
+      "date_utc": "2026-12-24",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910185",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Dallas Mavericks at Sacramento Kings",
+      "date_utc": "2026-12-24",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910186",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Golden State Warriors at LA Clippers",
+      "date_utc": "2026-12-24",
+      "time_utc": "03:30:00",
       "status": "NS",
       "thumb": null
     },
@@ -45,12 +579,32 @@
       "thumb": null
     },
     {
+      "id": "espn:nba:401909097",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "San Antonio Spurs at New York Knicks",
+      "date_utc": "2026-12-25",
+      "time_utc": "17:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "nfl:2026_16_GB_CHI",
       "sport": "NFL",
       "league": "NFL",
       "title": "Green Bay Packers @ Chicago Bears",
       "date_utc": "2026-12-25",
       "time_utc": "18:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401909098",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Miami Heat at Boston Celtics",
+      "date_utc": "2026-12-25",
+      "time_utc": "19:30:00",
       "status": "NS",
       "thumb": null
     },
@@ -65,12 +619,42 @@
       "thumb": null
     },
     {
+      "id": "espn:nba:401909099",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Philadelphia 76ers at Los Angeles Lakers",
+      "date_utc": "2026-12-25",
+      "time_utc": "22:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401909100",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Oklahoma City Thunder at Minnesota Timberwolves",
+      "date_utc": "2026-12-26",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "nfl:2026_16_LA_SEA",
       "sport": "NFL",
       "league": "NFL",
       "title": "Los Angeles Rams @ Seattle Seahawks",
       "date_utc": "2026-12-26",
       "time_utc": "01:15:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401909101",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Denver Nuggets at Golden State Warriors",
+      "date_utc": "2026-12-26",
+      "time_utc": "03:30:00",
       "status": "NS",
       "thumb": null
     },
@@ -135,12 +719,32 @@
       "thumb": null
     },
     {
+      "id": "espn:nba:401910187",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Portland Trail Blazers at Washington Wizards",
+      "date_utc": "2026-12-26",
+      "time_utc": "18:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "pl:54a5ec4ce130c818d491",
       "sport": "Football",
       "league": "Premier League",
       "title": "Newcastle United FC vs Manchester City FC",
       "date_utc": "2026-12-26",
       "time_utc": "20:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910188",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Charlotte Hornets at Atlanta Hawks",
+      "date_utc": "2026-12-26",
+      "time_utc": "20:30:00",
       "status": "NS",
       "thumb": null
     },
@@ -155,12 +759,182 @@
       "thumb": null
     },
     {
+      "id": "espn:nba:401910189",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Indiana Pacers at Utah Jazz",
+      "date_utc": "2026-12-26",
+      "time_utc": "22:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910190",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "New Orleans Pelicans at Brooklyn Nets",
+      "date_utc": "2026-12-26",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020601",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Tampa Bay Lightning @ Florida Panthers",
+      "date_utc": "2026-12-26",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910191",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Toronto Raptors at Orlando Magic",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020602",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "New York Islanders @ Boston Bruins",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020603",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "New Jersey Devils @ Buffalo Sabres",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020604",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Toronto Maple Leafs @ Montréal Canadiens",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020606",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Pittsburgh Penguins @ Carolina Hurricanes",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020607",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Detroit Red Wings @ Nashville Predators",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020608",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Winnipeg Jets @ Minnesota Wild",
+      "date_utc": "2026-12-27",
+      "time_utc": "00:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910192",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Detroit Pistons at Chicago Bulls",
+      "date_utc": "2026-12-27",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910193",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Phoenix Suns at Dallas Mavericks",
+      "date_utc": "2026-12-27",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "nfl:2026_16_WAS_MIN",
       "sport": "NFL",
       "league": "NFL",
       "title": "Washington Commanders @ Minnesota Vikings",
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020605",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Columbus Blue Jackets @ Washington Capitals",
+      "date_utc": "2026-12-27",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020609",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Vancouver Canucks @ Calgary Flames",
+      "date_utc": "2026-12-27",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020610",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Utah Mammoth @ Los Angeles Kings",
+      "date_utc": "2026-12-27",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020611",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Vegas Golden Knights @ San Jose Sharks",
+      "date_utc": "2026-12-27",
+      "time_utc": "03:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910194",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Memphis Grizzlies at LA Clippers",
+      "date_utc": "2026-12-27",
+      "time_utc": "03:30:00",
       "status": "NS",
       "thumb": null
     },
@@ -255,6 +1029,26 @@
       "thumb": null
     },
     {
+      "id": "nhl:2026020612",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Philadelphia Flyers @ Chicago Blackhawks",
+      "date_utc": "2026-12-27",
+      "time_utc": "20:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910195",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Oklahoma City Thunder at Houston Rockets",
+      "date_utc": "2026-12-27",
+      "time_utc": "20:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "nfl:2026_16_TEN_LV",
       "sport": "NFL",
       "league": "NFL",
@@ -271,6 +1065,76 @@
       "title": "San Francisco 49ers @ Kansas City Chiefs",
       "date_utc": "2026-12-27",
       "time_utc": "21:25:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020614",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "New York Rangers @ St. Louis Blues",
+      "date_utc": "2026-12-27",
+      "time_utc": "22:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910196",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Washington Wizards at Cleveland Cavaliers",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910197",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Charlotte Hornets at Miami Heat",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910198",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Brooklyn Nets at New York Knicks",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910199",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Milwaukee Bucks at Orlando Magic",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "espn:nba:401910200",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Utah Jazz at Sacramento Kings",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "nhl:2026020613",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Edmonton Oilers @ Columbus Blue Jackets",
+      "date_utc": "2026-12-27",
+      "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null
     }
