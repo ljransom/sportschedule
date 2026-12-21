@@ -1,246 +1,290 @@
-"""Build a seven-day schedule with TheSportsDB's free v1 key."""
+"""Build a seven-day UTC schedule from public, keyless sources. Python 3.12+."""
+import csv
+import hashlib
+import io
 import json
-import random
+import os
+import re
 import sys
 import time
-from datetime import datetime, timedelta, timezone
-from email.utils import parsedate_to_datetime
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
+from urllib.error import HTTPError, URLError
+from urllib.request import Request, urlopen
+from zoneinfo import ZoneInfo
 
-import requests
-
-BASE_URL = "https://www.thesportsdb.com/api/v1/json/123"
-OUTPUT_PATH = Path(__file__).resolve().with_name("schedule.json")
-TARGETS = [
-    {"sport": "Football", "league": "Premier League", "id": "4328"},
-    {"sport": "NFL", "league": "NFL", "id": "4391"},
-    {"sport": "Motorsport", "league": "Formula 1", "id": "4370"},
-    {"sport": "Motorsport", "league": "MotoGP", "id": "4407"},
-]
-REQUEST_INTERVAL = 3.5
-MAX_RUNTIME = 660
-RETRY_STATUSES = {429, 500, 502, 503, 504}
-
-
-def retry_after_seconds(value):
-    if not value:
-        return 0
-    try:
-        return max(0, int(value))
-    except (TypeError, ValueError):
-        pass
-    try:
-        until = parsedate_to_datetime(value)
-        if until.tzinfo is None:
-            until = until.replace(tzinfo=timezone.utc)
-        return max(0, (until - datetime.now(timezone.utc)).total_seconds())
-    except (TypeError, ValueError, OverflowError):
-        return 0
+UTC = timezone.utc
+OUTPUT = Path(__file__).resolve().parent / "schedule.json"
+SOURCES = {
+    "Premier League": "https://github.com/openfootball/football.json",
+    "NFL": "https://github.com/nflverse/nfldata",
+    "Formula 1": "https://api.jolpi.ca/docs/",
+    "MotoGP": "https://github.com/robschmitt/MotoGP-API",
+}
+NFL_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
+MOTO_URL = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={year}"
+F1_URL = "https://api.jolpi.ca/ergast/f1/{year}/"
 
 
-class SportsDB:
-    def __init__(self, session):
-        self.session = session
-        self.deadline = time.monotonic() + MAX_RUNTIME
-        self.next_request_at = 0
-
-    def wait_for_slot(self):
-        now = time.monotonic()
-        delay = max(0, self.next_request_at - now)
-        if now + delay >= self.deadline:
-            raise RuntimeError("Request time limit reached")
-        if delay > 0:
+def get_text(url):
+    """Bound each network request and retry once on temporary errors."""
+    for attempt in range(2):
+        try:
+            print("Fetching", url, flush=True)
+            request = Request(url, headers={"User-Agent": "sportschedule/1.0 (GitHub Actions)"})
+            with urlopen(request, timeout=20) as response:
+                return response.read().decode("utf-8-sig")
+        except HTTPError as exc:
+            if attempt or exc.code not in (429, 500, 502, 503, 504):
+                raise
+            retry_after = exc.headers.get("Retry-After", "") if exc.headers else ""
+            delay = int(retry_after) if retry_after.isdigit() else 2
+            if delay > 8:
+                raise RuntimeError(f"HTTP {exc.code}; retry requested after {delay}s") from exc
+            print(f"HTTP {exc.code}; retrying in {delay}s", flush=True)
             time.sleep(delay)
-        if time.monotonic() >= self.deadline:
-            raise RuntimeError("Request time limit reached")
-        self.next_request_at = time.monotonic() + REQUEST_INTERVAL
-
-    def get_events(self, endpoint, params):
-        for attempt in range(4):
-            self.wait_for_slot()
-            print(f"Fetching {endpoint} {params}", flush=True)
-            try:
-                remaining = self.deadline - time.monotonic()
-                if remaining <= 0:
-                    raise RuntimeError("Request time limit reached")
-                response = self.session.get(
-                    f"{BASE_URL}/{endpoint}", params=params,
-                    timeout=min(15, remaining),
-                )
-            except requests.exceptions.RequestException as exc:
-                error = str(exc)
-                delay = min(2 ** (attempt + 1), 30)
-            else:
-                if response.status_code in RETRY_STATUSES:
-                    error = f"HTTP {response.status_code}"
-                    if response.status_code == 429:
-                        delay = max(60, retry_after_seconds(
-                            response.headers.get("Retry-After")
-                        )) + random.uniform(0, 2)
-                    else:
-                        delay = max(
-                            min(2 ** (attempt + 1), 30),
-                            retry_after_seconds(response.headers.get("Retry-After")),
-                        )
-                else:
-                    response.raise_for_status()
-                    payload = response.json()
-                    if not isinstance(payload, dict) or "events" not in payload:
-                        raise RuntimeError(f"{endpoint}: unexpected response")
-                    events = payload["events"]
-                    if events is None:
-                        return []
-                    if not isinstance(events, list) or any(
-                        not isinstance(event, dict) for event in events
-                    ):
-                        raise RuntimeError(f"{endpoint}: invalid events")
-                    return events
-
-            # Retain the cooldown even if this league exhausts its retries.
-            self.next_request_at = max(
-                self.next_request_at, time.monotonic() + delay
-            )
-            print(f"{endpoint}: {error}; waiting at least {delay:.0f}s",
-                  flush=True)
-            if attempt == 3:
-                raise RuntimeError(f"{endpoint} failed after four attempts: {error}")
-        raise RuntimeError("Request failed")
+        except (URLError, TimeoutError):
+            if attempt:
+                raise
+            time.sleep(2)
 
 
-def check_league(events, league_id):
-    for event in events:
-        if str(event.get("idLeague") or "") != league_id:
-            raise RuntimeError(f"Unexpected league in response for {league_id}")
-        if not event.get("idEvent") or not event.get("dateEvent"):
-            raise RuntimeError(f"Missing event ID or date for {league_id}")
+def get_json(url):
+    return json.loads(get_text(url))
 
 
-def collect_events(api, league_id, start, end):
-    """Expand capped day results using their round and season."""
-    rounds = {}
-    found = {}
-    day = start
-    while day <= end:
-        date = day.isoformat()
-        events = api.get_events("eventsday.php", {"d": date, "l": league_id})
-        check_league(events, league_id)
-        if any(event["dateEvent"] != date for event in events):
-            raise RuntimeError(f"Unexpected date for {league_id} on {date}")
-
-        if len(events) >= 3:
-            expanded = {}
-            for event in events:
-                round_number = event.get("intRound")
-                season = event.get("strSeason")
-                if round_number is None or str(round_number) == "" or not season:
-                    raise RuntimeError(
-                        f"Cannot expand capped result for {league_id} on {date}"
-                    )
-                key = (str(round_number), str(season))
-                if key not in rounds:
-                    round_events = api.get_events(
-                        "eventsround.php",
-                        {"id": league_id, "r": key[0], "s": key[1]},
-                    )
-                    check_league(round_events, league_id)
-                    rounds[key] = round_events
-                round_events = rounds[key]
-                ids = {str(item["idEvent"]) for item in round_events}
-                if str(event["idEvent"]) not in ids:
-                    raise RuntimeError(
-                        f"Round lookup did not include {event['idEvent']}"
-                    )
-                for item in round_events:
-                    if item["dateEvent"] == date:
-                        expanded[str(item["idEvent"])] = item
-            events = list(expanded.values())
-
-        for event in events:
-            found[str(event["idEvent"])] = event
-        day += timedelta(days=1)
-    return list(found.values())
+def parse_instant(value):
+    """Parse an ISO timestamp with its offset. Reject naive timestamps."""
+    dt = datetime.fromisoformat(value.replace("Z", "+00:00"))
+    if dt.tzinfo is None:
+        raise ValueError(f"Missing timezone in timestamp {value!r}")
+    return dt.astimezone(UTC)
 
 
-def normalize(target, event):
+def local_instant(day, clock, zone):
+    """Return UTC date and time. A missing kickoff time remains unknown."""
+    day = date.fromisoformat(day)
+    if not clock or clock in ("TBD", "TBA", "NA", "None"):
+        return day.isoformat(), None
+    match = re.fullmatch(r"(\d{2}:\d{2}(?::\d{2})?)(?:\s+UTC([+-]\d{1,2})(?::(\d{2}))?)?", clock.strip())
+    if not match:
+        raise ValueError(f"Unrecognized kickoff time {clock!r}")
+    tz = ZoneInfo(zone)
+    if match.group(2):
+        hours = int(match.group(2))
+        minutes = int(match.group(3) or 0)
+        sign = -1 if match.group(2).startswith("-") else 1
+        tz = timezone(sign * timedelta(hours=abs(hours), minutes=minutes))
+    dt = datetime.fromisoformat(f"{day.isoformat()}T{match.group(1)}").replace(tzinfo=tz)
+    dt = dt.astimezone(UTC)
+    return dt.date().isoformat(), dt.strftime("%H:%M:%S")
+
+
+def stable_id(*parts):
+    raw = "\x1f".join(str(part) for part in parts)
+    return hashlib.sha256(raw.encode("utf-8")).hexdigest()[:20]
+
+
+def event(key, sport, league, title, day, clock, status="NS"):
     return {
-        "id": event.get("idEvent"),
-        "sport": target["sport"],
-        "league": target["league"],
-        "title": event.get("strEvent"),
-        "date_utc": event.get("dateEvent"),
-        "time_utc": event.get("strTime") or None,
-        "status": event.get("strStatus") or "NS",
-        "thumb": event.get("strThumb"),
+        "id": key, "sport": sport, "league": league, "title": title,
+        "date_utc": day, "time_utc": clock, "status": status, "thumb": None,
     }
 
 
-def load_existing():
-    if not OUTPUT_PATH.exists():
-        return []
-    try:
-        data = json.loads(OUTPUT_PATH.read_text(encoding="utf-8"))
-        events = data.get("events", []) if isinstance(data, dict) else []
-        return [event for event in events if isinstance(event, dict)] if isinstance(events, list) else []
-    except (OSError, ValueError) as exc:
-        print(f"Could not read cached schedule: {exc}", flush=True)
-        return []
+def in_window(day, start, end):
+    return start.isoformat() <= day <= end.isoformat()
+
+
+def window_days(start, end):
+    return [start + timedelta(days=i) for i in range((end - start).days + 1)]
+
+
+def premier_league(start, end):
+    # OpenFootball stores English fixtures in local time unless an offset is supplied.
+    days = window_days(start - timedelta(days=1), end + timedelta(days=1))
+    seasons = sorted({d.year if d.month >= 7 else d.year - 1 for d in days})
+    result = []
+    for year in seasons:
+        season = f"{year}-{str(year + 1)[-2:]}"
+        data = get_json(f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/en.1.json")
+        matches = data.get("matches")
+        if not isinstance(matches, list) or not matches:
+            raise ValueError(f"Premier League season {season} is unavailable")
+        for match in matches:
+            if not match.get("date"):
+                continue
+            day, clock = local_instant(match["date"], match.get("time"), "Europe/London")
+            if not in_window(day, start, end):
+                continue
+            home, away = match["team1"], match["team2"]
+            score = match.get("score") or {}
+            status = "FT" if score.get("ft") is not None else "NS"
+            result.append(event("pl:" + stable_id(season, home, away), "Football",
+                                "Premier League", f"{home} vs {away}", day, clock, status))
+    return result
+
+
+NFL_TEAMS = {
+    "ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens",
+    "BUF": "Buffalo Bills", "CAR": "Carolina Panthers", "CHI": "Chicago Bears",
+    "CIN": "Cincinnati Bengals", "CLE": "Cleveland Browns", "DAL": "Dallas Cowboys",
+    "DEN": "Denver Broncos", "DET": "Detroit Lions", "GB": "Green Bay Packers",
+    "HOU": "Houston Texans", "IND": "Indianapolis Colts", "JAX": "Jacksonville Jaguars",
+    "KC": "Kansas City Chiefs", "LA": "Los Angeles Rams", "LAR": "Los Angeles Rams",
+    "LAC": "Los Angeles Chargers", "LV": "Las Vegas Raiders", "MIA": "Miami Dolphins",
+    "MIN": "Minnesota Vikings", "NE": "New England Patriots", "NO": "New Orleans Saints",
+    "NYG": "New York Giants", "NYJ": "New York Jets", "PHI": "Philadelphia Eagles",
+    "PIT": "Pittsburgh Steelers", "SEA": "Seattle Seahawks", "SF": "San Francisco 49ers",
+    "TB": "Tampa Bay Buccaneers", "TEN": "Tennessee Titans", "WAS": "Washington Commanders",
+    "WSH": "Washington Commanders",
+}
+
+
+def nfl(start, end):
+    reader = csv.DictReader(io.StringIO(get_text(NFL_URL)))
+    required = {"game_id", "gameday", "gametime", "away_team", "home_team", "home_score", "away_score"}
+    if not required.issubset(reader.fieldnames or []):
+        raise ValueError("Unexpected nflverse schedule columns")
+    result = []
+    for row in reader:
+        if not row["gameday"]:
+            continue
+        # The CSV gives every kickoff in US Eastern time.
+        day, clock = local_instant(row["gameday"], row["gametime"], "America/New_York")
+        if not in_window(day, start, end):
+            continue
+        away, home = row["away_team"], row["home_team"]
+        title = f"{NFL_TEAMS.get(away, away)} @ {NFL_TEAMS.get(home, home)}"
+        status = "FT" if row["home_score"] and row["away_score"] else "NS"
+        result.append(event("nfl:" + row["game_id"], "NFL", "NFL", title, day, clock, status))
+    return result
+
+
+def utc_session(info):
+    if not info or not info.get("date"):
+        return None
+    day = date.fromisoformat(info["date"]).isoformat()
+    clock = info.get("time")
+    if not clock:
+        return day, None
+    dt = parse_instant(f"{day}T{clock}")
+    return dt.date().isoformat(), dt.strftime("%H:%M:%S")
+
+
+def formula_one(start, end):
+    result = []
+    for year in sorted({d.year for d in window_days(start, end)}):
+        offset = 0
+        total = None
+        while total is None or offset < total:
+            url = F1_URL.format(year=year) + (f"?offset={offset}" if offset else "")
+            data = get_json(url)["MRData"]
+            races = data["RaceTable"]["Races"]
+            total = int(data["total"])
+            if total == 0 or not races:
+                raise ValueError(f"Formula 1 season {year} is unavailable or incomplete")
+            for race in races:
+                sessions = [("race", "Race", race), ("sprint", "Sprint", race.get("Sprint"))]
+                for key, label, info in sessions:
+                    stamp = utc_session(info)
+                    if stamp is None:
+                        continue
+                    day, clock = stamp
+                    if in_window(day, start, end):
+                        title = f"{race['raceName']} - {label}"
+                        result.append(event(f"f1:{year}:{race['round']}:{key}", "Motorsport",
+                                            "Formula 1", title, day, clock))
+            offset += len(races)
+    return result
+
+
+def motogp(start, end):
+    result = []
+    for year in sorted({d.year for d in window_days(start, end)}):
+        events = get_json(MOTO_URL.format(year=year))
+        if not isinstance(events, list) or not any(e.get("kind") == "GP" for e in events):
+            raise ValueError(f"MotoGP season {year} is unavailable")
+        for race in events:
+            if race.get("kind") != "GP":
+                continue
+            # A weekend can straddle the UTC date boundary.
+            begin = parse_instant(race["date_start"]).date()
+            finish = parse_instant(race["date_end"]).date()
+            if finish < start or begin > end:
+                continue
+            sessions = [
+                b for b in (race.get("broadcasts") or [])
+                if b.get("type") == "SESSION" and b.get("kind") == "RACE"
+                and (b.get("category") or {}).get("name", "").replace("™", "").strip() == "MotoGP"
+                and b.get("shortname") in ("RAC", "SPR")
+            ]
+            if not any(b.get("shortname") == "RAC" for b in sessions):
+                if race.get("status") in ("CANCELLED", "CANCELED"):
+                    continue
+                raise ValueError(f"MotoGP session times missing for {race.get('name', race.get('id'))}")
+            for session in sessions:
+                dt = parse_instant(session["date_start"])
+                day, clock = dt.date().isoformat(), dt.strftime("%H:%M:%S")
+                if not in_window(day, start, end):
+                    continue
+                label = "Sprint" if session["shortname"] == "SPR" else "Race"
+                status = {"FINISHED": "FT", "CURRENT": "LIVE"}.get(session.get("status"), "NS")
+                result.append(event("motogp:" + session["id"], "Motorsport", "MotoGP",
+                                    f"{race['name'].strip()} - {label}", day, clock, status))
+    return result
+
+
+FETCHERS = {
+    "Premier League": premier_league, "NFL": nfl,
+    "Formula 1": formula_one, "MotoGP": motogp,
+}
 
 
 def main():
-    now = datetime.now(timezone.utc)
-    start = now.date()
-    end = start + timedelta(days=6)
-    existing = load_existing()
-    events = []
-    failed = []
-    completed = 0
-    with requests.Session() as session:
-        api = SportsDB(session)
-        for target in TARGETS:
-            league = target["league"]
-            try:
-                raw = collect_events(api, target["id"], start, end)
-            except (RuntimeError, requests.exceptions.RequestException, ValueError) as exc:
-                failed.append(league)
-                cached = [
-                    event for event in existing
-                    if event.get("league") == league
-                    and start.isoformat() <= (event.get("date_utc") or "") <= end.isoformat()
-                ]
-                events.extend(cached)
-                print(f"::warning::{league} could not be refreshed; "
-                      f"keeping {len(cached)} cached events. {exc}", flush=True)
-                continue
-            completed += 1
-            print(f"{league}: {len(raw)} events", flush=True)
-            events.extend(normalize(target, event) for event in raw)
+    now = datetime.now(UTC)
+    start, end = now.date(), now.date() + timedelta(days=6)
+    events, failed = [], []
+    for league, fetch in FETCHERS.items():
+        try:
+            found = fetch(start, end)
+            events.extend(found)
+            print(f"{league}: {len(found)} events", flush=True)
+        except Exception as exc:
+            failed.append(league)
+            print(f"{league}: FAILED ({type(exc).__name__}: {exc})", flush=True)
 
-    if completed == 0 or (failed and not events):
-        raise RuntimeError("No usable schedule was fetched; existing file retained")
+    if len(failed) == len(FETCHERS):
+        print("All sources failed. Existing schedule retained.", file=sys.stderr)
+        return 1
 
-    events.sort(key=lambda event: (
-        event.get("date_utc") or "", event.get("time_utc") or "",
-        event.get("league") or ""
-    ))
-    output = {
-        "generated_at_utc": now.isoformat(),
+    if failed and OUTPUT.exists():
+        # Keep only still-relevant previous events for the failed sources.
+        with OUTPUT.open(encoding="utf-8") as f:
+            previous = json.load(f)
+        for item in previous.get("events", []):
+            day = item.get("date_utc")
+            if item.get("league") in failed and isinstance(day, str) and in_window(day, start, end):
+                events.append(item)
+
+    if failed and not events:
+        print("No usable events after a source failure. Existing schedule retained.", file=sys.stderr)
+        return 1
+
+    events.sort(key=lambda e: (e["date_utc"], e.get("time_utc") or "", e["league"], str(e["id"])))
+    payload = {
+        "generated_at_utc": now.isoformat().replace("+00:00", "Z"),
         "window_utc": {"start": start.isoformat(), "end": end.isoformat()},
-        "source": "thesportsdb",
-        "partial_fallback": bool(failed),
-        "failed_leagues": failed,
-        "events": events,
+        "source": "multi-source", "sources": SOURCES,
+        "partial_fallback": bool(failed), "failed_leagues": failed, "events": events,
     }
-    temporary = OUTPUT_PATH.with_suffix(".json.tmp")
-    temporary.write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n",
-                         encoding="utf-8")
-    temporary.replace(OUTPUT_PATH)
-    print(f"Wrote {len(events)} events; failed leagues: {failed}", flush=True)
+    temporary = OUTPUT.with_suffix(".json.tmp")
+    temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    os.replace(temporary, OUTPUT)
+    print(f"Wrote {len(events)} events to {OUTPUT.name}", flush=True)
+    return 0
 
 
 if __name__ == "__main__":
-    try:
-        main()
-    except (RuntimeError, requests.exceptions.RequestException, ValueError, OSError) as exc:
-        print(f"Schedule update failed: {exc}", file=sys.stderr, flush=True)
-        sys.exit(1)
+    sys.exit(main())
 
