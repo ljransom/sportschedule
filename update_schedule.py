@@ -1,6 +1,8 @@
 """Build a seven-day UTC schedule from public, keyless sources. Python 3.12+."""
 from functools import lru_cache, partial
+from html.parser import HTMLParser
 import csv
+import gzip
 import hashlib
 import io
 import json
@@ -48,7 +50,10 @@ def get_text(url):
             if remaining <= 0:
                 raise RuntimeError("Schedule run time budget reached")
             with urlopen(request, timeout=remaining) as response:
-                return response.read().decode("utf-8-sig")
+                body = response.read()
+                if body.startswith(b"\x1f\x8b"):
+                    body = gzip.decompress(body)
+                return body.decode("utf-8-sig")
         except HTTPError as exc:
             if attempt or exc.code not in (429, 500, 502, 503, 504):
                 raise
@@ -626,7 +631,7 @@ SOURCES["Boxing"] = "https://boxerbook.com/schedule"
 
 # Public wrestling listings and regular U.S. television slots.
 WRESTLING_API = "https://smackdownonyou.com/api/v1/"
-WRESTLING_PROMOTIONS = {"WWE": ("WWE", "WWE NXT"), "AEW": ("AEW",), "TNA": ("TNA",)}
+WRESTLING_PROMOTIONS = {"WWE": ("WWE", "WWE NXT"), "AEW": ("AEW",), "TNA": ("TNA",), "ROH": ("ROH",)}
 
 # Match only the requested regular shows. The feed may add other promotions.
 WRESTLING_SHOWS = {
@@ -637,6 +642,127 @@ WRESTLING_SHOWS = {
     "collision": ("AEW", "AEW", "AEW Collision"),
     "tnathursdaynightimpact": ("TNA", "TNA", "TNA iMPACT!"),
 }
+
+
+
+# AEW's official calendar publishes UTC start timestamps in its event cards.
+# Match by title, local date and venue to avoid assigning another show's time.
+class AewCalendarParser(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.cards = []
+        self.card = None
+        self.capture = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "article" and "events-card" in classes:
+            self.card = {}
+            return
+        if self.card is None:
+            return
+        if tag == "time" and "events-card__date" in classes:
+            self.card["start"] = attrs.get("datetime")
+            self.capture = (tag, "local_date")
+        elif tag == "a" and "events-card__title-link" in classes:
+            href = attrs.get("href") or ""
+            if re.fullmatch(r"/events/\d+/?", href):
+                self.card["url"] = "https://www.allelitewrestling.com" + href
+            self.capture = (tag, "title")
+        elif tag == "span" and "events-card__time" in classes:
+            self.capture = (tag, "time_label")
+        elif tag == "span" and "events-location__venue" in classes:
+            self.capture = (tag, "venue")
+
+    def handle_data(self, data):
+        if self.card is not None and self.capture:
+            field = self.capture[1]
+            self.card[field] = self.card.get(field, "") + data
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            self.capture = None
+        if tag == "article" and self.card is not None:
+            self.cards.append(self.card)
+            self.card = None
+            self.capture = None
+
+
+def wrestling_text_key(text):
+    return re.sub(r"[^a-z0-9]", "", (text or "").casefold())
+
+
+def parse_aew_calendar(html):
+    parser = AewCalendarParser()
+    parser.feed(html)
+    indexed = {}
+    for card in parser.cards:
+        if not all(card.get(k) for k in ("title", "local_date", "start", "url", "time_label")):
+            continue
+        if re.search(r"\b(?:TBA|TBD)\b", card["time_label"], re.I):
+            continue
+        try:
+            local_day = datetime.strptime(card["local_date"].strip(), "%B %d, %Y").date().isoformat()
+            instant = parse_instant(card["start"].strip())
+        except (ValueError, TypeError):
+            continue
+        key = (wrestling_text_key(card["title"]), local_day)
+        indexed.setdefault(key, []).append((wrestling_text_key(card.get("venue")), instant, card["url"]))
+    return indexed
+
+
+@lru_cache(maxsize=1)
+def aew_official_calendar():
+    try:
+        return parse_aew_calendar(get_text("https://www.allelitewrestling.com/events"))
+    except Exception as exc:
+        # The aggregator still works if the optional official calendar is down.
+        print(f"AEW official calendar unavailable: {type(exc).__name__}: {exc}", flush=True)
+        return {}
+
+
+def match_aew_calendar(item, calendar):
+    key = (wrestling_text_key(item.get("title")), item.get("event_date"))
+    candidates = calendar.get(key, [])
+    venue = wrestling_text_key(item.get("venue"))
+    if venue:
+        candidates = [c for c in candidates if c[0] == venue]
+    return candidates[0] if len(candidates) == 1 else None
+
+
+# Only states with a single commonly used civil time zone are mapped.
+# Split-zone states and non-US locations retain the organizer's local label.
+US_STATE_ZONES = {
+    **dict.fromkeys("CT DE DC GA MA MD ME NC NH NJ NY OH PA RI SC VA VT WV".split(), "America/New_York"),
+    **dict.fromkeys("AL AR IA IL LA MN MO MS OK WI".split(), "America/Chicago"),
+    **dict.fromkeys("CO MT NM UT WY".split(), "America/Denver"),
+    **dict.fromkeys("CA WA".split(), "America/Los_Angeles"),
+}
+
+
+def wrestling_local_start(day, label, city):
+    state = re.search(r",\s*([A-Z]{2})\s*$", city or "")
+    clock = re.fullmatch(r"\s*(\d{1,2}):(\d{2})\s*([AP]M)\s+local\s*", label or "", re.I)
+    zone_name = US_STATE_ZONES.get(state.group(1)) if state else None
+    if not zone_name or not clock:
+        return None
+    try:
+        hour, minute = int(clock.group(1)), int(clock.group(2))
+        if not 1 <= hour <= 12 or not 0 <= minute <= 59:
+            return None
+        hour = hour % 12 + (12 if clock.group(3).upper() == "PM" else 0)
+        local = datetime.combine(date.fromisoformat(day), datetime.min.time()).replace(
+            hour=hour, minute=minute, tzinfo=ZoneInfo(zone_name))
+        # Leave ambiguous or nonexistent daylight-saving times unconverted.
+        if local.utcoffset() != local.replace(fold=1).utcoffset():
+            return None
+        instant = local.astimezone(UTC)
+        if instant.astimezone(local.tzinfo).replace(tzinfo=None) != local.replace(tzinfo=None):
+            return None
+        return instant, zone_name
+    except (ValueError, KeyError):
+        return None
 
 
 def wrestling_pages(path):
@@ -685,30 +811,40 @@ def wrestling(start, end, *, league):
         group = "WWE NXT" if promotion == "WWE" and re.search(r"\bNXT\b", title, re.I) else promotion
         if group != league or not item.get("event_date") or not title:
             continue
-        # Organizer dates are local dates. The source does not provide a
-        # timestamp or timezone, so retain the date and leave UTC time unknown.
-        day = date.fromisoformat(item["event_date"]).isoformat()
-        if not in_window(day, start, end):
-            continue
+        local_day = date.fromisoformat(item["event_date"]).isoformat()
         key = "wrestling:event:" + (str(item["id"]) if item.get("id") is not None
-                                    else stable_id(promotion, title, day, item.get("venue")))
+                                    else stable_id(promotion, title, local_day, item.get("venue")))
         raw_status = (item.get("status") or "").lower()
         status = {"scheduled": "NS", "cancelled": "CANC", "canceled": "CANC",
                   "postponed": "PST"}.get(raw_status, "TBD")
-        if item.get("stale") and status == "NS":
-            title += " (listing unverified)"
-            status = "TBD"
-        row = event(key, "Wrestling", league, title, day, None, status)
+        official = None
+        if promotion == "AEW":
+            official = match_aew_calendar(item, aew_official_calendar())
+        local_start = wrestling_local_start(local_day, item.get("time_label"), item.get("city"))
+        instant = official[1] if official else (local_start[0] if local_start else None)
+        if instant:
+            day, clock = instant.date().isoformat(), instant.strftime("%H:%M:%S")
+            basis = "utc_from_official_organizer" if official else "utc_from_local_event_time"
+        else:
+            day, clock, basis = local_day, None, "organizer_local_date"
+        if not in_window(day, start, end):
+            continue
+        row = event(key, "Wrestling", league, title, day, clock, status)
         row.update({
-            "schedule_basis": "organizer_listing",
-            "date_basis": "organizer_local_date",
+            "schedule_basis": "organizer_listing", "date_basis": basis,
+            "organizer_local_date": local_day,
             "organizer_time_label": item.get("time_label"),
             "venue": item.get("venue"), "city": item.get("city"),
             "source_attribution": "SmackDownOnYou",
-            "source_url": item.get("source_url") or item.get("url"),
+            "source_url": official[2] if official else (item.get("source_url") or item.get("url")),
             "feed_url": "https://smackdownonyou.com/api",
             "source_stale": bool(item.get("stale")),
         })
+        if official or local_start:
+            row["time_basis"] = "organizer_event_start"
+            row["official_verified"] = bool(official)
+        if local_start and not official:
+            row["venue_timezone"] = local_start[1]
         found[key] = row
 
     for slot in slots:
@@ -744,13 +880,98 @@ def wrestling(start, end, *, league):
 
 
 SOURCES.update({name: "https://smackdownonyou.com/api" for name in
-                ("WWE", "WWE NXT", "AEW", "TNA")})
+                ("WWE", "WWE NXT", "AEW", "TNA", "ROH")})
+
+# Ring of Honor has separate television and PPV listings on TVmaze.
+def roh_tvmaze(start, end, *, show_id, group):
+    episodes = get_json(f"https://api.tvmaze.com/shows/{show_id}/episodes?specials=1")
+    if not isinstance(episodes, list):
+        raise ValueError("Unexpected TVmaze episode response")
+    found = {}
+    for episode in episodes:
+        if not episode.get("id"):
+            continue
+        local_day = episode.get("airdate")
+        instant = None
+        if episode.get("airstamp"):
+            try:
+                instant = parse_instant(episode["airstamp"])
+            except (ValueError, TypeError):
+                pass
+        if instant:
+            day, clock = instant.date().isoformat(), instant.strftime("%H:%M:%S")
+        elif local_day:
+            day, clock = date.fromisoformat(local_day).isoformat(), None
+        else:
+            continue
+        if not in_window(day, start, end):
+            continue
+        name = episode.get("name") or "Episode"
+        if group == "ROH TV":
+            title = f"ROH on HonorClub - {name}"
+        else:
+            title = name if re.match(r"^(?:ROH\b|Ring of Honor\b)", name, re.I) else f"ROH {name}"
+        key = f"tvmaze:roh:{episode['id']}"
+        row = event(key, "Wrestling", "ROH", title, day, clock, "NS")
+        row.update({
+            "source_group": group, "schedule_basis": "broadcast_listing",
+            "time_basis": "listed_broadcast", "confirmed": False,
+            "broadcast_local_date": local_day,
+            "source_attribution": "TVmaze",
+            "source_url": episode.get("url") or f"https://www.tvmaze.com/shows/{show_id}",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        })
+        if not instant:
+            row["date_basis"] = "broadcast_local_date"
+        found[key] = row
+    return list(found.values())
+
+
+def roh_name_key(title):
+    title = re.sub(r"\b(?:ring of honor|roh)\b", "", title or "", flags=re.I)
+    return re.sub(r"[^a-z0-9]", "", title.casefold())
+
+
+def merge_roh_ppv_listings(events):
+    # A promoter listing and a TVmaze PPV can describe the same show.
+    # Keep the broadcast entry and attach the venue information when unique.
+    broadcasts, listings = {}, {}
+    for row in events:
+        if row.get("league") != "ROH":
+            continue
+        if row.get("source_group") == "ROH PPV":
+            key = (roh_name_key(row.get("title")), row.get("broadcast_local_date"))
+            broadcasts.setdefault(key, []).append(row)
+        elif row.get("schedule_basis") == "organizer_listing" and row.get("status") == "NS":
+            key = (roh_name_key(row.get("title")), row.get("organizer_local_date"))
+            listings.setdefault(key, []).append(row)
+    remove = set()
+    for key, cards in broadcasts.items():
+        matching = listings.get(key, [])
+        if not all(key) or len(cards) != 1 or len(matching) != 1:
+            continue
+        card, listing = cards[0], matching[0]
+        for field in ("venue", "city", "organizer_time_label"):
+            if listing.get(field):
+                card[field] = listing[field]
+        card["organizer_source_url"] = listing.get("source_url")
+        remove.add(listing["id"])
+    return [row for row in events if row["id"] not in remove]
+
+
+
+SOURCES.update({
+    "ROH TV": "https://www.tvmaze.com/shows/25153/ring-of-honor-wrestling",
+    "ROH PPV": "https://www.tvmaze.com/shows/50187/ring-of-honor-ppv",
+})
 
 
 FETCHERS = {
     "Premier League": premier_league, "NFL": nfl,
     "Boxing": boxing,
-    **{name: partial(wrestling, league=name) for name in ("WWE", "WWE NXT", "AEW", "TNA")},
+    "ROH TV": partial(roh_tvmaze, show_id=25153, group="ROH TV"),
+    "ROH PPV": partial(roh_tvmaze, show_id=50187, group="ROH PPV"),
+    **{name: partial(wrestling, league=name) for name in ("WWE", "WWE NXT", "AEW", "TNA", "ROH")},
     "Formula 1": formula_one, "MotoGP": motogp,
     "NASCAR Cup Series": nascar_cup, "UFC": ufc, "NHL": nhl, "NBA": nba,
     "MLB": mlb,
@@ -793,7 +1014,7 @@ def main():
             previous = json.load(f)
         for item in previous.get("events", []):
             day = item.get("date_utc")
-            if item.get("league") in failed and isinstance(day, str) and in_window(day, start, end):
+            if item.get("source_group", item.get("league")) in failed and isinstance(day, str) and in_window(day, start, end):
                 events.append(item)
 
     if failed and not events:
@@ -803,7 +1024,7 @@ def main():
     unique = {}
     for item in events:
         unique.setdefault(str(item["id"]), item)
-    events = list(unique.values())
+    events = merge_roh_ppv_listings(list(unique.values()))
     events.sort(key=lambda e: (e["date_utc"], e.get("time_utc") or "", e["league"], str(e["id"])))
     payload = {
         "generated_at_utc": now.isoformat().replace("+00:00", "Z"),
