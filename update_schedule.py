@@ -433,6 +433,138 @@ def mlb(start, end):
     return list(found.values())
 
 
+
+BASKETBALL_PATHS = {
+    "basketball/mens-college-basketball": "men",
+    "basketball/womens-college-basketball": "women",
+}
+METADATA_WARNINGS = set()
+
+
+def build_conference_lookup(data):
+    # The standings response contains all Division I conferences for a season.
+    root = data
+    if root.get("name") != "NCAA Division I" or not isinstance(root.get("children"), list):
+        raise ValueError("ESPN NCAA Division I standings unavailable")
+    lookup, ambiguous = {}, set()
+    for conference in root["children"]:
+        name = conference.get("name")
+        if not name:
+            continue
+        code = re.sub(r"[^a-z0-9]+", "", (conference.get("abbreviation") or "").casefold())
+        if not code:
+            code = re.sub(r"[^a-z0-9]+", "-", name.casefold()).strip("-")
+        entries = (conference.get("standings") or {}).get("entries") or []
+        for entry in entries:
+            team = entry.get("team") or {}
+            if team.get("id") is None:
+                continue
+            team_id = str(team["id"])
+            value = (name, code)
+            if team_id in lookup and lookup[team_id] != value:
+                ambiguous.add(team_id)
+            else:
+                lookup[team_id] = value
+    for team_id in ambiguous:
+        lookup.pop(team_id, None)
+    if not lookup:
+        raise ValueError("ESPN returned no usable conference membership")
+    return lookup
+
+
+@lru_cache(maxsize=4)
+def basketball_conferences(path, season_year):
+    try:
+        data = get_json(f"https://site.api.espn.com/apis/v2/sports/{path}/standings?season={season_year}")
+        return build_conference_lookup(data), True
+    except Exception as exc:
+        warning = f"{path} {season_year} conference lookup unavailable: {type(exc).__name__}: {exc}"
+        METADATA_WARNINGS.add(warning)
+        print(warning, flush=True)
+        return {}, False
+
+
+def basketball_filters(item, path, lookup, lookup_available):
+    competition = (item.get("competitions") or [{}])[0]
+    sides = {}
+    for competitor in competition.get("competitors") or []:
+        side = competitor.get("homeAway")
+        if side not in ("home", "away") or side in sides:
+            continue
+        team = competitor.get("team") or {}
+        team_id = team.get("id") or competitor.get("id")
+        team_id = str(team_id) if team_id is not None else None
+        conference = lookup.get(team_id)
+        sides[side] = {
+            "team": team.get("displayName") or team.get("shortDisplayName"),
+            "id": team_id,
+            "conference": conference[0] if conference else None,
+            "code": conference[1] if conference else None,
+        }
+    home, away = sides.get("home", {}), sides.get("away", {})
+    codes = list(dict.fromkeys(c for c in (home.get("code"), away.get("code")) if c))
+    conference_game = competition.get("conferenceCompetition")
+    neutral_site = competition.get("neutralSite")
+    return {
+        "gender": BASKETBALL_PATHS[path],
+        "home_team": home.get("team"), "away_team": away.get("team"),
+        "home_team_id": home.get("id"), "away_team_id": away.get("id"),
+        "home_conference": home.get("conference"), "away_conference": away.get("conference"),
+        "home_conference_code": home.get("code"), "away_conference_code": away.get("code"),
+        "conference_filters": codes,
+        "conference_game": conference_game if isinstance(conference_game, bool) else None,
+        "neutral_site": neutral_site if isinstance(neutral_site, bool) else None,
+        "season_phase": (item.get("season") or {}).get("slug"),
+        "conference_lookup_available": lookup_available,
+        "conference_metadata_complete": bool(home.get("code") and away.get("code")),
+    }
+
+
+
+def college_basketball_filter_options(events):
+    rows = [e for e in events if e.get("league") in
+            ("Men's College Basketball", "Women's College Basketball")]
+    conferences = {}
+    for row in rows:
+        for side in ("home", "away"):
+            code = row.get(f"{side}_conference_code")
+            name = row.get(f"{side}_conference")
+            if code and name:
+                conferences[code] = name
+    return {
+        "genders": sorted({r["gender"] for r in rows if r.get("gender")}),
+        "conferences": [{"code": code, "name": name}
+                        for code, name in sorted(conferences.items(), key=lambda x: x[1])],
+        "season_phases": sorted({r["season_phase"] for r in rows if r.get("season_phase")}),
+    }
+
+
+def restore_cached_conferences(events):
+    if not METADATA_WARNINGS or not OUTPUT.exists():
+        return
+    try:
+        previous = json.loads(OUTPUT.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return
+    cached = {str(e.get("id")): e for e in previous.get("events", [])}
+    fields = ("home_conference", "away_conference", "home_conference_code",
+              "away_conference_code", "conference_filters", "conference_metadata_complete")
+    for row in events:
+        if row.get("conference_lookup_available") is not False:
+            continue
+        old = cached.get(str(row.get("id"))) or {}
+        if not row.get("home_team_id") or not row.get("away_team_id"):
+            continue
+        if any(row.get(k) != old.get(k) for k in ("home_team_id", "away_team_id")):
+            continue
+        if not old.get("conference_filters"):
+            continue
+        for field in fields:
+            if field in old:
+                row[field] = old[field]
+        row["conference_metadata_from_cache"] = True
+
+
 def college_scoreboard(start, end, *, path, league, sport, group=None):
     # ESPN's college scoreboards can truncate monthly responses. Query each
     # local date, including the prior day for late UTC games.
@@ -457,7 +589,14 @@ def college_scoreboard(start, end, *, path, league, sport, group=None):
             clock = (dt.strftime("%H:%M:%S")
                      if not competitions or competitions[0].get("timeValid", True) else None)
             key = f"espn:college:{path.replace('/', ':')}:{item['id']}"
-            found[key] = event(key, sport, league, item["name"], utc_day, clock, espn_status(item))
+            row = event(key, sport, league, item["name"], utc_day, clock, espn_status(item))
+            if path in BASKETBALL_PATHS:
+                season_year = (item.get("season") or {}).get("year")
+                if not isinstance(season_year, int):
+                    season_year = dt.year + (1 if dt.month >= 7 else 0)
+                lookup, available = basketball_conferences(path, season_year)
+                row.update(basketball_filters(item, path, lookup, available))
+            found[key] = row
     return list(found.values())
 
 
@@ -992,6 +1131,8 @@ FETCHERS = {
 def main():
     global RUN_DEADLINE
     RUN_DEADLINE = time.monotonic() + 540
+    METADATA_WARNINGS.clear()
+    basketball_conferences.cache_clear()
     now = datetime.now(UTC)
     start, end = now.date(), now.date() + timedelta(days=6)
     events, failed = [], []
@@ -1025,12 +1166,16 @@ def main():
     for item in events:
         unique.setdefault(str(item["id"]), item)
     events = merge_roh_ppv_listings(list(unique.values()))
+    restore_cached_conferences(events)
     events.sort(key=lambda e: (e["date_utc"], e.get("time_utc") or "", e["league"], str(e["id"])))
     payload = {
         "generated_at_utc": now.isoformat().replace("+00:00", "Z"),
         "window_utc": {"start": start.isoformat(), "end": end.isoformat()},
         "source": "multi-source", "sources": SOURCES,
-        "partial_fallback": bool(failed), "failed_leagues": failed, "events": events,
+        "partial_fallback": bool(failed), "failed_leagues": failed,
+        "metadata_warnings": sorted(METADATA_WARNINGS),
+        "filter_options": {"college_basketball": college_basketball_filter_options(events)},
+        "events": events,
     }
     temporary = OUTPUT.with_suffix(".json.tmp")
     temporary.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
