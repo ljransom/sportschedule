@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T22:04:27.767587Z",
+  "generated_at_utc": "2026-12-21T22:50:37.305806Z",
   "window_utc": {
     "start": "2026-12-21",
     "end": "2026-12-27"
@@ -27,7 +27,11 @@
     "LIV Golf": "https://www.espn.com/golf/",
     "Champions Tour": "https://www.espn.com/golf/",
     "Korn Ferry Tour": "https://www.espn.com/golf/",
-    "Boxing": "https://boxerbook.com/schedule"
+    "Boxing": "https://boxerbook.com/schedule",
+    "WWE": "https://smackdownonyou.com/api",
+    "WWE NXT": "https://smackdownonyou.com/api",
+    "AEW": "https://smackdownonyou.com/api",
+    "TNA": "https://smackdownonyou.com/api"
   },
   "partial_fallback": false,
   "failed_leagues": [],
@@ -43,6 +47,25 @@
       "thumb": null,
       "tournament_start_utc": "2026-12-13",
       "tournament_end_utc": "2026-12-21"
+    },
+    {
+      "id": "wrestling:event:206",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "Two Shows, One Night: RAW & SmackDown",
+      "date_utc": "2026-12-21",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "6:30 PM local",
+      "venue": "Capital One Arena",
+      "city": "Washington, DC",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/event/two-shows-one-night-raw-smackdown-1",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": false
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401917582",
@@ -741,7 +764,7 @@
       "title": "Eastern Kentucky Colonels at Air Force Falcons",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -761,7 +784,7 @@
       "title": "SIU Edwardsville Cougars at Kansas City Roos",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -811,7 +834,7 @@
       "title": "San Diego State Aztecs at Saint Louis Billikens",
       "date_utc": "2026-12-21",
       "time_utc": "20:30:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -851,7 +874,7 @@
       "title": "Norfolk State Spartans at North Carolina Tar Heels",
       "date_utc": "2026-12-21",
       "time_utc": "21:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -861,7 +884,7 @@
       "title": "Niagara Purple Eagles at Rider Broncs",
       "date_utc": "2026-12-21",
       "time_utc": "21:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -891,7 +914,7 @@
       "title": "Auburn Tigers at Tulsa Golden Hurricane",
       "date_utc": "2026-12-21",
       "time_utc": "21:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -941,7 +964,7 @@
       "title": "Boise State Broncos at Santa Clara Broncos",
       "date_utc": "2026-12-21",
       "time_utc": "22:30:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null
     },
     {
@@ -1503,6 +1526,22 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null
+    },
+    {
+      "id": "wrestling:tv:1:2026-12-21",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "WWE Raw (usual US TV slot)",
+      "date_utc": "2026-12-22",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "Netflix (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/shows/week-wwe",
+      "feed_url": "https://smackdownonyou.com/api"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401922862",
@@ -2445,6 +2484,25 @@
       "thumb": null
     },
     {
+      "id": "wrestling:event:145",
+      "sport": "Wrestling",
+      "league": "AEW",
+      "title": "AEW Dynamite/Collision: Holiday Bash (listing unverified)",
+      "date_utc": "2026-12-23",
+      "time_utc": null,
+      "status": "TBD",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "TBA",
+      "venue": "Wintrust Arena",
+      "city": "Chicago, IL",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.allelitewrestling.com/aew-event/aew-dynamite-collision-holiday-bash",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": true
+    },
+    {
       "id": "boxerbook:21250",
       "sport": "Boxing",
       "league": "Boxing",
@@ -2869,6 +2927,22 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null
+    },
+    {
+      "id": "wrestling:tv:2:2026-12-22",
+      "sport": "Wrestling",
+      "league": "WWE NXT",
+      "title": "WWE NXT (usual US TV slot)",
+      "date_utc": "2026-12-23",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "The CW (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/shows/week-wwe",
+      "feed_url": "https://smackdownonyou.com/api"
     },
     {
       "id": "espn:college:football:college-football:401874411",
@@ -3311,6 +3385,22 @@
       "thumb": null
     },
     {
+      "id": "wrestling:tv:3:2026-12-23",
+      "sport": "Wrestling",
+      "league": "AEW",
+      "title": "AEW Dynamite (usual US TV slot)",
+      "date_utc": "2026-12-24",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "TBS / HBO Max (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.allelitewrestling.com/about-aew",
+      "feed_url": "https://smackdownonyou.com/api"
+    },
+    {
       "id": "espn:college:basketball:mens-college-basketball:401920577",
       "sport": "Basketball",
       "league": "Men's College Basketball",
@@ -3454,6 +3544,22 @@
       "thumb": null
     },
     {
+      "id": "wrestling:tv:6:2026-12-24",
+      "sport": "Wrestling",
+      "league": "TNA",
+      "title": "TNA iMPACT! (usual US TV slot)",
+      "date_utc": "2026-12-25",
+      "time_utc": "02:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "AMC / AMC+ (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://tnawrestling.com/news/tna-wrestling-presents-thursday-night-impact-kicking-off-live-for-the-firsttime-ever-on-amc-thursday-january-15-at-9pm-et",
+      "feed_url": "https://smackdownonyou.com/api"
+    },
+    {
       "id": "espn:nba:401909097",
       "sport": "Basketball",
       "league": "NBA",
@@ -3504,6 +3610,44 @@
       "thumb": null
     },
     {
+      "id": "wrestling:event:133",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "Holiday Live Tour Returns to The Garden",
+      "date_utc": "2026-12-26",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "7:30 PM local",
+      "venue": "Madison Square Garden",
+      "city": "New York, NY",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/event/holiday-live-tour",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": false
+    },
+    {
+      "id": "wrestling:event:134",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "Holiday Live Tour",
+      "date_utc": "2026-12-26",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "7:30 PM local",
+      "venue": "Mohegan Arena at Casey Plaza",
+      "city": "Wilkes-Barre, PA",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/event/holiday-live-tour-4",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": false
+    },
+    {
       "id": "espn:nba:401909100",
       "sport": "Basketball",
       "league": "NBA",
@@ -3512,6 +3656,22 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null
+    },
+    {
+      "id": "wrestling:tv:4:2026-12-25",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "WWE SmackDown (usual US TV slot)",
+      "date_utc": "2026-12-26",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "USA Network (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/shows/week-wwe",
+      "feed_url": "https://smackdownonyou.com/api"
     },
     {
       "id": "nfl:2026_16_LA_SEA",
@@ -3717,6 +3877,44 @@
       "source_url": "https://boxerbook.com/events/23879/2026-12-27-lusaka"
     },
     {
+      "id": "wrestling:event:135",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "Holiday Live Tour",
+      "date_utc": "2026-12-27",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "7:30 PM local",
+      "venue": "Hampton Coliseum",
+      "city": "Hampton, VA",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/event/holiday-live-tour-5",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": false
+    },
+    {
+      "id": "wrestling:event:136",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "WWE live event",
+      "date_utc": "2026-12-27",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "organizer_listing",
+      "date_basis": "organizer_local_date",
+      "organizer_time_label": "7:30 PM local",
+      "venue": "Oncenter War Memorial Arena",
+      "city": "Syracuse, NY",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/event/holiday-live-tour-0",
+      "feed_url": "https://smackdownonyou.com/api",
+      "source_stale": false
+    },
+    {
       "id": "espn:nba:401910191",
       "sport": "Basketball",
       "league": "NBA",
@@ -3795,6 +3993,22 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null
+    },
+    {
+      "id": "wrestling:tv:5:2026-12-26",
+      "sport": "Wrestling",
+      "league": "AEW",
+      "title": "AEW Collision (usual US TV slot)",
+      "date_utc": "2026-12-27",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "TNT / HBO Max (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.allelitewrestling.com/about-aew",
+      "feed_url": "https://smackdownonyou.com/api"
     },
     {
       "id": "espn:nba:401910192",
