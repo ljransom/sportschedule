@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T21:38:40.835124Z",
+  "generated_at_utc": "2026-12-21T22:04:27.767587Z",
   "window_utc": {
     "start": "2026-12-21",
     "end": "2026-12-27"
@@ -26,7 +26,8 @@
     "DP World Tour": "https://www.espn.com/golf/",
     "LIV Golf": "https://www.espn.com/golf/",
     "Champions Tour": "https://www.espn.com/golf/",
-    "Korn Ferry Tour": "https://www.espn.com/golf/"
+    "Korn Ferry Tour": "https://www.espn.com/golf/",
+    "Boxing": "https://boxerbook.com/schedule"
   },
   "partial_fallback": false,
   "failed_leagues": [],
@@ -730,7 +731,7 @@
       "title": "Ozarks (MO) Bobcats at Baylor Bears",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -750,7 +751,7 @@
       "title": "UNC Asheville Bulldogs at UAB Blazers",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -770,7 +771,7 @@
       "title": "UIC Flames at Missouri State Bears",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -780,7 +781,7 @@
       "title": "Coastal Carolina Chanticleers at Alabama Crimson Tide",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -790,7 +791,7 @@
       "title": "Utah Utes at Arizona State Sun Devils",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -800,7 +801,7 @@
       "title": "La Sierra Golden Eagles at Utah Tech Trailblazers",
       "date_utc": "2026-12-21",
       "time_utc": "20:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null
     },
     {
@@ -900,7 +901,7 @@
       "title": "Milwaukee Panthers at Vanderbilt Commodores",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null
     },
     {
@@ -910,7 +911,7 @@
       "title": "East West Phantoms at Western Illinois Leathernecks",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null
     },
     {
@@ -920,7 +921,7 @@
       "title": "Seattle U Redhawks at Idaho Vandals",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null
     },
     {
@@ -930,14 +931,14 @@
       "title": "Northern Arizona Lumberjacks at Long Beach State Beach",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401917583",
       "sport": "Basketball",
       "league": "Men's College Basketball",
-      "title": "Santa Clara Broncos at Boise State Broncos",
+      "title": "Boise State Broncos at Santa Clara Broncos",
       "date_utc": "2026-12-21",
       "time_utc": "22:30:00",
       "status": "NS",
@@ -2444,6 +2445,32 @@
       "thumb": null
     },
     {
+      "id": "boxerbook:21250",
+      "sport": "Boxing",
+      "league": "Boxing",
+      "title": "Boxing card - Yu Urasaki vs Takahiro Morishita",
+      "date_utc": "2026-12-23",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "time_basis": "card_start",
+      "source_attribution": "Data from Boxerbook",
+      "source_url": "https://boxerbook.com/events/21250/2026-12-23"
+    },
+    {
+      "id": "boxerbook:23469",
+      "sport": "Boxing",
+      "league": "Boxing",
+      "title": "Boxing card - Aisha Kamaleldin vs Sothita Sitthichai",
+      "date_utc": "2026-12-23",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "time_basis": "card_start",
+      "source_attribution": "Data from Boxerbook",
+      "source_url": "https://boxerbook.com/events/23469/2026-12-23-bangkok"
+    },
+    {
       "id": "espn:college:basketball:mens-college-basketball:401909561",
       "sport": "Basketball",
       "league": "Men's College Basketball",
@@ -3384,6 +3411,19 @@
       "thumb": null
     },
     {
+      "id": "boxerbook:12895",
+      "sport": "Boxing",
+      "league": "Boxing",
+      "title": "Boxing card - Cédric Doumbé vs Jake Paul",
+      "date_utc": "2026-12-24",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "time_basis": "card_start",
+      "source_attribution": "Data from Boxerbook",
+      "source_url": "https://boxerbook.com/events/12895/2026-12-24-dubai"
+    },
+    {
       "id": "espn:college:football:college-football:401874415",
       "sport": "American Football",
       "league": "College Football",
@@ -3662,6 +3702,19 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null
+    },
+    {
+      "id": "boxerbook:23879",
+      "sport": "Boxing",
+      "league": "Boxing",
+      "title": "Boxing card - Hassan Tiamiyu vs Jacques Tshikubu Muvuud",
+      "date_utc": "2026-12-27",
+      "time_utc": null,
+      "status": "NS",
+      "thumb": null,
+      "time_basis": "card_start",
+      "source_attribution": "Data from Boxerbook",
+      "source_url": "https://boxerbook.com/events/23879/2026-12-27-lusaka"
     },
     {
       "id": "espn:nba:401910191",
