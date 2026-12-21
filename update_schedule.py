@@ -1,5 +1,5 @@
 """Build a seven-day UTC schedule from public, keyless sources. Python 3.12+."""
-from functools import partial
+from functools import lru_cache, partial
 import csv
 import hashlib
 import io
@@ -623,9 +623,134 @@ SOURCES["Boxing"] = "https://boxerbook.com/schedule"
 
 
 
+
+# Public wrestling listings and regular U.S. television slots.
+WRESTLING_API = "https://smackdownonyou.com/api/v1/"
+WRESTLING_PROMOTIONS = {"WWE": ("WWE", "WWE NXT"), "AEW": ("AEW",), "TNA": ("TNA",)}
+
+# Match only the requested regular shows. The feed may add other promotions.
+WRESTLING_SHOWS = {
+    "mondaynightraw": ("WWE", "WWE", "WWE Raw"),
+    "nxt": ("WWE", "WWE NXT", "WWE NXT"),
+    "fridaynightsmackdown": ("WWE", "WWE", "WWE SmackDown"),
+    "dynamite": ("AEW", "AEW", "AEW Dynamite"),
+    "collision": ("AEW", "AEW", "AEW Collision"),
+    "tnathursdaynightimpact": ("TNA", "TNA", "TNA iMPACT!"),
+}
+
+
+def wrestling_pages(path):
+    rows = []
+    page = 1
+    while page <= 20:
+        separator = "&" if "?" in path else "?"
+        data = get_json(f"{WRESTLING_API}{path}{separator}per_page=100&page={page}")
+        items = data.get("data")
+        if not isinstance(items, list):
+            raise ValueError("Unexpected wrestling feed response")
+        rows.extend(items)
+        pages = int((data.get("meta") or {}).get("total_pages", 1))
+        if pages > 20:
+            raise ValueError("Wrestling feed exceeded the page limit")
+        if page >= pages:
+            return rows
+        page += 1
+    raise ValueError("Wrestling feed exceeded the page limit")
+
+
+@lru_cache(maxsize=1)
+def wrestling_feed(start, end):
+    # Share the requests across WWE, NXT, AEW and TNA. Cache errors for this run
+    # as well, so an unavailable service is not requested once per promotion.
+    try:
+        first = (start - timedelta(days=1)).isoformat()
+        last = (end + timedelta(days=1)).isoformat()
+        listings = wrestling_pages(f"events?from={first}&to={last}")
+        slots = wrestling_pages("schedule")
+        return listings, slots, None
+    except Exception as exc:
+        return [], [], f"{type(exc).__name__}: {exc}"
+
+
+def wrestling(start, end, *, league):
+    listings, slots, error = wrestling_feed(start, end)
+    if error:
+        raise RuntimeError(error)
+    found = {}
+    for item in listings:
+        promotion = item.get("promotion")
+        if promotion not in WRESTLING_PROMOTIONS:
+            continue
+        title = item.get("title") or ""
+        group = "WWE NXT" if promotion == "WWE" and re.search(r"\bNXT\b", title, re.I) else promotion
+        if group != league or not item.get("event_date") or not title:
+            continue
+        # Organizer dates are local dates. The source does not provide a
+        # timestamp or timezone, so retain the date and leave UTC time unknown.
+        day = date.fromisoformat(item["event_date"]).isoformat()
+        if not in_window(day, start, end):
+            continue
+        key = "wrestling:event:" + (str(item["id"]) if item.get("id") is not None
+                                    else stable_id(promotion, title, day, item.get("venue")))
+        raw_status = (item.get("status") or "").lower()
+        status = {"scheduled": "NS", "cancelled": "CANC", "canceled": "CANC",
+                  "postponed": "PST"}.get(raw_status, "TBD")
+        if item.get("stale") and status == "NS":
+            title += " (listing unverified)"
+            status = "TBD"
+        row = event(key, "Wrestling", league, title, day, None, status)
+        row.update({
+            "schedule_basis": "organizer_listing",
+            "date_basis": "organizer_local_date",
+            "organizer_time_label": item.get("time_label"),
+            "venue": item.get("venue"), "city": item.get("city"),
+            "source_attribution": "SmackDownOnYou",
+            "source_url": item.get("source_url") or item.get("url"),
+            "feed_url": "https://smackdownonyou.com/api",
+            "source_stale": bool(item.get("stale")),
+        })
+        found[key] = row
+
+    for slot in slots:
+        name = re.sub(r"[^a-z0-9]", "", (slot.get("name") or "").lower())
+        show = WRESTLING_SHOWS.get(name)
+        if not show or show[0] != slot.get("promotion") or show[1] != league:
+            continue
+        if slot.get("status") != "recurring":
+            continue
+        weekday = int(slot["weekday"])  # ISO weekday, Monday = 1
+        if not 1 <= weekday <= 7:
+            raise ValueError("Invalid wrestling TV weekday")
+        zone = ZoneInfo(slot["timezone"])
+        for day in window_days(start - timedelta(days=1), end + timedelta(days=1)):
+            if day.isoweekday() != weekday:
+                continue
+            local = datetime.fromisoformat(f"{day.isoformat()}T{slot['local_time']}").replace(tzinfo=zone)
+            instant = local.astimezone(UTC)
+            utc_day = instant.date().isoformat()
+            if not in_window(utc_day, start, end):
+                continue
+            key = f"wrestling:tv:{slot['id']}:{day.isoformat()}"
+            row = event(key, "Wrestling", league, f"{show[2]} (usual US TV slot)",
+                        utc_day, instant.strftime("%H:%M:%S"), "NS")
+            row.update({
+                "schedule_basis": "recurring_tv_slot", "confirmed": False,
+                "network": slot.get("network"), "source_attribution": "SmackDownOnYou",
+                "source_url": slot.get("source_url"),
+                "feed_url": "https://smackdownonyou.com/api",
+            })
+            found[key] = row
+    return list(found.values())
+
+
+SOURCES.update({name: "https://smackdownonyou.com/api" for name in
+                ("WWE", "WWE NXT", "AEW", "TNA")})
+
+
 FETCHERS = {
     "Premier League": premier_league, "NFL": nfl,
     "Boxing": boxing,
+    **{name: partial(wrestling, league=name) for name in ("WWE", "WWE NXT", "AEW", "TNA")},
     "Formula 1": formula_one, "MotoGP": motogp,
     "NASCAR Cup Series": nascar_cup, "UFC": ufc, "NHL": nhl, "NBA": nba,
     "MLB": mlb,
