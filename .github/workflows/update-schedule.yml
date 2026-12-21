@@ -2,7 +2,8 @@ name: Update Sports Schedule
 
 on:
   schedule:
-    - cron: '17 4 * * *'
+    - cron: '0 6 * * *'
+      timezone: 'Europe/London'
   workflow_dispatch:
 
 permissions:
@@ -27,6 +28,9 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install requests
+        run: pip install requests
+
       - name: Fetch and build schedule.json
         timeout-minutes: 12
         run: timeout --kill-after=10s 690s python -u update_schedule.py
@@ -42,19 +46,16 @@ jobs:
             exit 0
           fi
           git commit -m "Update weekly sports schedule"
+
           for attempt in 1 2 3; do
             if git push origin HEAD:main; then
               exit 0
             fi
-            if [ "$attempt" -eq 3 ]; then
-              echo "Push failed after three attempts" >&2
-              exit 1
+            if [ "$attempt" -lt 3 ]; then
+              git fetch origin main
+              git rebase FETCH_HEAD
+              sleep 2
             fi
-            git fetch origin main
-            if ! git rebase FETCH_HEAD; then
-              git rebase --abort || true
-              echo "Rebase failed. Run the workflow again." >&2
-              exit 1
-            fi
-            sleep 2
           done
+          echo "Push failed after three attempts" >&2
+          exit 1
