@@ -38,7 +38,12 @@ def get_text(url):
     for attempt in range(2):
         try:
             print("Fetching", url, flush=True)
-            request = Request(url, headers={"User-Agent": "sportschedule/1.0 (GitHub Actions)"})
+            headers = {"User-Agent": "sportschedule/1.0 (GitHub Actions)"}
+            if url.startswith("https://boxerbook.com/v1/"):
+                key = os.environ.get("BOXERBOOK_API_KEY")
+                if key:
+                    headers["Authorization"] = f"Bearer {key}"
+            request = Request(url, headers=headers)
             remaining = 20 if RUN_DEADLINE is None else min(20, RUN_DEADLINE - time.monotonic())
             if remaining <= 0:
                 raise RuntimeError("Schedule run time budget reached")
@@ -562,8 +567,65 @@ SOURCES.update({
 
 
 
+def boxing(start, end):
+    # Boxerbook provides card start times where known. Its 30-day response
+    # is filtered to the same seven-day UTC window as the other sources.
+    data = get_json("https://boxerbook.com/v1/schedule?when=30d")
+    cards = data.get("events")
+    if not isinstance(cards, list) or data.get("truncated"):
+        raise ValueError("Unexpected or truncated Boxerbook schedule")
+    if data.get("from") and date.fromisoformat(data["from"]) > start:
+        raise ValueError("Boxerbook schedule starts after the requested window")
+    if data.get("to") and date.fromisoformat(data["to"]) < end:
+        raise ValueError("Boxerbook schedule ends before the requested window")
+    found = {}
+    for card in cards:
+        stamp = card.get("start_utc")
+        if stamp:
+            dt = parse_instant(stamp)
+            utc_day, clock = dt.date().isoformat(), dt.strftime("%H:%M:%S")
+        elif card.get("date"):
+            utc_day, clock = date.fromisoformat(card["date"]).isoformat(), None
+        else:
+            continue
+        if not in_window(utc_day, start, end):
+            continue
+        bouts = card.get("bouts") or []
+        if not bouts:
+            continue
+        active = [b for b in bouts if (b.get("status") or "").lower()
+                  not in ("cancelled", "canceled", "postponed")]
+        first = (active or bouts)[0]
+        a = (first.get("a") or {}).get("name")
+        b = (first.get("b") or {}).get("name")
+        if a and b:
+            # This is the first listed bout; the time belongs to the card.
+            title = f"Boxing card - {a} vs {b}"
+        else:
+            title = "Boxing card" + (f" - {card['city']}" if card.get("city") else "")
+        status = "NS"
+        if not active:
+            status = ("PST" if any((b.get("status") or "").lower() == "postponed"
+                                   for b in bouts) else "CANC")
+        key = "boxerbook:" + (str(card["id"]) if card.get("id") is not None
+                             else stable_id(card.get("url"), utc_day, title))
+        row = event(key, "Boxing", "Boxing", title, utc_day, clock, status)
+        row["time_basis"] = "card_start"
+        row["source_attribution"] = "Data from Boxerbook"
+        row["source_url"] = card.get("url") or "https://boxerbook.com/schedule"
+        if card.get("main_card_utc"):
+            row["main_card_start_utc"] = card["main_card_utc"]
+        found[key] = row
+    return list(found.values())
+
+
+SOURCES["Boxing"] = "https://boxerbook.com/schedule"
+
+
+
 FETCHERS = {
     "Premier League": premier_league, "NFL": nfl,
+    "Boxing": boxing,
     "Formula 1": formula_one, "MotoGP": motogp,
     "NASCAR Cup Series": nascar_cup, "UFC": ufc, "NHL": nhl, "NBA": nba,
     "MLB": mlb,
@@ -633,4 +695,3 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
-
