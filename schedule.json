@@ -1,282 +1,278 @@
 {
-  "generated_at_utc": "2026-12-21T20:28:19.753942+00:00",
+  "generated_at_utc": "2026-12-21T20:58:29.615106Z",
   "window_utc": {
     "start": "2026-12-21",
     "end": "2026-12-27"
   },
-  "source": "thesportsdb",
+  "source": "multi-source",
+  "sources": {
+    "Premier League": "https://github.com/openfootball/football.json",
+    "NFL": "https://github.com/nflverse/nfldata",
+    "Formula 1": "https://api.jolpi.ca/docs/",
+    "MotoGP": "https://github.com/robschmitt/MotoGP-API"
+  },
   "partial_fallback": false,
   "failed_leagues": [],
   "events": [
     {
-      "id": "2475596",
+      "id": "nfl:2026_15_DET_MIN",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Minnesota Vikings vs Detroit Lions",
+      "title": "Detroit Lions @ Minnesota Vikings",
       "date_utc": "2026-12-21",
       "time_utc": "01:20:00",
       "status": "FT",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/90xuuv1784760044.jpg"
+      "thumb": null
     },
     {
-      "id": "2494153",
-      "sport": "Football",
-      "league": "Premier League",
-      "title": "Chelsea vs Aston Villa",
-      "date_utc": "2026-12-21",
-      "time_utc": "20:00:00",
-      "status": "1H",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/9pxis51787740865.jpg"
-    },
-    {
-      "id": "2475597",
+      "id": "nfl:2026_15_NE_KC",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Kansas City Chiefs vs New England Patriots",
+      "title": "New England Patriots @ Kansas City Chiefs",
       "date_utc": "2026-12-22",
       "time_utc": "01:15:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/0xd9kr1784760045.jpg"
+      "thumb": null
     },
     {
-      "id": "2475598",
+      "id": "nfl:2026_16_HOU_PHI",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Philadelphia Eagles vs Houston Texans",
+      "title": "Houston Texans @ Philadelphia Eagles",
       "date_utc": "2026-12-25",
       "time_utc": "01:15:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/hhypb71784760046.jpg"
+      "thumb": null
     },
     {
-      "id": "2475599",
+      "id": "nfl:2026_16_GB_CHI",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Chicago Bears vs Green Bay Packers",
+      "title": "Green Bay Packers @ Chicago Bears",
       "date_utc": "2026-12-25",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/ukbx9u1784760048.jpg"
+      "thumb": null
     },
     {
-      "id": "2475600",
+      "id": "nfl:2026_16_BUF_DEN",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Denver Broncos vs Buffalo Bills",
+      "title": "Buffalo Bills @ Denver Broncos",
       "date_utc": "2026-12-25",
       "time_utc": "21:30:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/3k9c751784760049.jpg"
+      "thumb": null
     },
     {
-      "id": "2475601",
+      "id": "nfl:2026_16_LA_SEA",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Seattle Seahawks vs Los Angeles Rams",
+      "title": "Los Angeles Rams @ Seattle Seahawks",
       "date_utc": "2026-12-26",
       "time_utc": "01:15:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/745lk21784760050.jpg"
+      "thumb": null
     },
     {
-      "id": "2494168",
+      "id": "pl:29bf2e5cf86691e4f813",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Aston Villa vs Leeds United",
+      "title": "Aston Villa FC vs Leeds United FC",
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/soyr451787740866.jpg"
+      "thumb": null
     },
     {
-      "id": "2494162",
+      "id": "pl:1a0888108f3bab692192",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Fulham vs Brighton and Hove Albion",
+      "title": "Ipswich Town FC vs Brentford FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/6as1tk1784549414.jpg"
+      "thumb": null
     },
     {
-      "id": "2494163",
+      "id": "pl:3f70303b7fc1c6d16b81",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Everton vs Sunderland",
+      "title": "Everton FC vs Sunderland AFC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/f2r7nf1784549415.jpg"
+      "thumb": null
     },
     {
-      "id": "2494164",
+      "id": "pl:9c5369e5e866b531d58c",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Tottenham Hotspur vs Bournemouth",
+      "title": "Fulham FC vs Brighton & Hove Albion FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/krou381784549416.jpg"
+      "thumb": null
     },
     {
-      "id": "2494166",
+      "id": "pl:b1b676a8631f7ac1e788",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Ipswich Town vs Brentford",
+      "title": "Tottenham Hotspur FC vs AFC Bournemouth",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/xlrkki1784549418.jpg"
+      "thumb": null
     },
     {
-      "id": "2494167",
+      "id": "pl:bd02d79f20376935642a",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Hull City vs Liverpool",
+      "title": "Hull City AFC vs Liverpool FC",
       "date_utc": "2026-12-26",
       "time_utc": "17:30:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/z1em2q1784549418.jpg"
+      "thumb": null
     },
     {
-      "id": "2494161",
+      "id": "pl:54a5ec4ce130c818d491",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Newcastle United vs Manchester City",
+      "title": "Newcastle United FC vs Manchester City FC",
       "date_utc": "2026-12-26",
       "time_utc": "20:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/io74lm1793220264.jpg"
+      "thumb": null
     },
     {
-      "id": "2475611",
+      "id": "nfl:2026_16_CIN_IND",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Indianapolis Colts vs Cincinnati Bengals",
+      "title": "Cincinnati Bengals @ Indianapolis Colts",
       "date_utc": "2026-12-26",
       "time_utc": "21:30:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/quei051784760053.jpg"
+      "thumb": null
     },
     {
-      "id": "2475612",
+      "id": "nfl:2026_16_WAS_MIN",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Minnesota Vikings vs Washington Commanders",
+      "title": "Washington Commanders @ Minnesota Vikings",
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/qqndyp1784760055.jpg"
+      "thumb": null
     },
     {
-      "id": "2494169",
+      "id": "pl:8999cd73c6d8f124eb2a",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Coventry City vs Chelsea",
+      "title": "Coventry City FC vs Chelsea FC",
       "date_utc": "2026-12-27",
       "time_utc": "14:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/0q22vw1785931556.jpg"
+      "thumb": null
     },
     {
-      "id": "2494160",
+      "id": "pl:b12119afe86b2ec1575a",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Manchester United vs Nottingham Forest",
+      "title": "Manchester United FC vs Nottingham Forest FC",
       "date_utc": "2026-12-27",
       "time_utc": "16:30:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/nnvihc1784549413.jpg"
+      "thumb": null
     },
     {
-      "id": "2475602",
+      "id": "nfl:2026_16_ARI_NO",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Miami Dolphins vs Los Angeles Chargers",
+      "title": "Arizona Cardinals @ New Orleans Saints",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/ugwl5v1784760057.jpg"
+      "thumb": null
     },
     {
-      "id": "2475603",
+      "id": "nfl:2026_16_CAR_PIT",
       "sport": "NFL",
       "league": "NFL",
-      "title": "New Orleans Saints vs Arizona Cardinals",
+      "title": "Carolina Panthers @ Pittsburgh Steelers",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/4ih0zp1784760059.jpg"
+      "thumb": null
     },
     {
-      "id": "2475604",
+      "id": "nfl:2026_16_CLE_BAL",
       "sport": "NFL",
       "league": "NFL",
-      "title": "New York Jets vs New England Patriots",
+      "title": "Cleveland Browns @ Baltimore Ravens",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/don1as1784760061.jpg"
+      "thumb": null
     },
     {
-      "id": "2475605",
+      "id": "nfl:2026_16_LAC_MIA",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Baltimore Ravens vs Cleveland Browns",
+      "title": "Los Angeles Chargers @ Miami Dolphins",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/os32s71784760062.jpg"
+      "thumb": null
     },
     {
-      "id": "2475610",
+      "id": "nfl:2026_16_NE_NYJ",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Atlanta Falcons vs Tampa Bay Buccaneers",
+      "title": "New England Patriots @ New York Jets",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/oe4liw1784760051.jpg"
+      "thumb": null
     },
     {
-      "id": "2475613",
+      "id": "nfl:2026_16_TB_ATL",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Pittsburgh Steelers vs Carolina Panthers",
+      "title": "Tampa Bay Buccaneers @ Atlanta Falcons",
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/x42dw71784760056.jpg"
+      "thumb": null
     },
     {
-      "id": "2494165",
+      "id": "pl:897239d279c8e82939a3",
       "sport": "Football",
       "league": "Premier League",
-      "title": "Crystal Palace vs Arsenal",
+      "title": "Crystal Palace FC vs Arsenal FC",
       "date_utc": "2026-12-27",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/plpoew1784549417.jpg"
+      "thumb": null
     },
     {
-      "id": "2475606",
+      "id": "nfl:2026_16_TEN_LV",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Las Vegas Raiders vs Tennessee Titans",
+      "title": "Tennessee Titans @ Las Vegas Raiders",
       "date_utc": "2026-12-27",
       "time_utc": "21:05:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/ygb0pi1784760064.jpg"
+      "thumb": null
     },
     {
-      "id": "2475607",
+      "id": "nfl:2026_16_SF_KC",
       "sport": "NFL",
       "league": "NFL",
-      "title": "Kansas City Chiefs vs San Francisco 49ers",
+      "title": "San Francisco 49ers @ Kansas City Chiefs",
       "date_utc": "2026-12-27",
       "time_utc": "21:25:00",
       "status": "NS",
-      "thumb": "https://r2.thesportsdb.com/images/media/event/thumb/jia87z1784760065.jpg"
+      "thumb": null
     }
   ]
 }
