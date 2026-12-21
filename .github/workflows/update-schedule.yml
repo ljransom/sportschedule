@@ -32,6 +32,8 @@ jobs:
         run: pip install requests
 
       - name: Fetch and build schedule.json
+        env:
+          BOXERBOOK_API_KEY: ${{ secrets.BOXERBOOK_API_KEY }}
         timeout-minutes: 12
         run: timeout --kill-after=10s 690s python -u update_schedule.py
 
@@ -59,3 +61,4 @@ jobs:
           done
           echo "Push failed after three attempts" >&2
           exit 1
+
