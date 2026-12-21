@@ -1,4 +1,5 @@
 """Build a seven-day UTC schedule from public, keyless sources. Python 3.12+."""
+from functools import partial
 import csv
 import hashlib
 import io
@@ -14,6 +15,9 @@ from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
 UTC = timezone.utc
+ESPN_INTERVAL = 2.2
+_next_espn_request = 0.0
+RUN_DEADLINE = None
 OUTPUT = Path(__file__).resolve().parent / "schedule.json"
 SOURCES = {
     "Premier League": "https://github.com/openfootball/football.json",
@@ -35,7 +39,10 @@ def get_text(url):
         try:
             print("Fetching", url, flush=True)
             request = Request(url, headers={"User-Agent": "sportschedule/1.0 (GitHub Actions)"})
-            with urlopen(request, timeout=20) as response:
+            remaining = 20 if RUN_DEADLINE is None else min(20, RUN_DEADLINE - time.monotonic())
+            if remaining <= 0:
+                raise RuntimeError("Schedule run time budget reached")
+            with urlopen(request, timeout=remaining) as response:
                 return response.read().decode("utf-8-sig")
         except HTTPError as exc:
             if attempt or exc.code not in (429, 500, 502, 503, 504):
@@ -53,6 +60,14 @@ def get_text(url):
 
 
 def get_json(url):
+    global _next_espn_request
+    if url.startswith("https://site.api.espn.com/"):
+        delay = max(0, _next_espn_request - time.monotonic())
+        if RUN_DEADLINE is not None and time.monotonic() + delay >= RUN_DEADLINE:
+            raise TimeoutError("Schedule run time budget reached")
+        if delay:
+            time.sleep(delay)
+        _next_espn_request = time.monotonic() + ESPN_INTERVAL
     return json.loads(get_text(url))
 
 
@@ -371,14 +386,204 @@ def nascar_cup(start, end):
 
 
 
+def mlb(start, end):
+    # MLB's schedule uses local game dates for query boundaries.
+    first, last = start - timedelta(days=1), end + timedelta(days=1)
+    url = ("https://statsapi.mlb.com/api/v1/schedule?sportId=1"
+           f"&startDate={first.isoformat()}&endDate={last.isoformat()}")
+    data = get_json(url)
+    if not isinstance(data.get("dates"), list):
+        raise ValueError("Unexpected MLB schedule response")
+    found = {}
+    for day in data["dates"]:
+        for game in day.get("games", []):
+            stamp = game.get("gameDate")
+            if not stamp:
+                continue
+            dt = parse_instant(stamp)
+            status_data = game.get("status") or {}
+            if status_data.get("startTimeTBD"):
+                utc_day, clock = day["date"], None
+            else:
+                utc_day, clock = dt.date().isoformat(), dt.strftime("%H:%M:%S")
+            if not in_window(utc_day, start, end):
+                continue
+            detail = (status_data.get("detailedState") or "").lower()
+            if "postpon" in detail:
+                status = "PST"
+            elif "cancel" in detail:
+                status = "CANC"
+            else:
+                status = {"Live": "LIVE", "Final": "FT"}.get(
+                    status_data.get("abstractGameState"), "NS")
+            teams = game["teams"]
+            away, home = teams["away"]["team"]["name"], teams["home"]["team"]["name"]
+            key = "mlb:" + str(game["gamePk"])
+            found[key] = event(key, "Baseball", "MLB", f"{away} @ {home}", utc_day, clock, status)
+    return list(found.values())
+
+
+def college_scoreboard(start, end, *, path, league, sport, group=None):
+    # ESPN's college scoreboards can truncate monthly responses. Query each
+    # local date, including the prior day for late UTC games.
+    found = {}
+    for day in window_days(start - timedelta(days=1), end):
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
+               f"?dates={day:%Y%m%d}&limit=1000")
+        if group is not None:
+            url += f"&groups={group}"
+        data = get_json(url)
+        items = data.get("events")
+        if not isinstance(items, list) or len(items) >= 1000:
+            raise ValueError(f"Unexpected or possibly truncated {league} scoreboard")
+        for item in items:
+            if not item.get("date"):
+                continue
+            dt = parse_instant(item["date"])
+            utc_day = dt.date().isoformat()
+            if not in_window(utc_day, start, end):
+                continue
+            competitions = item.get("competitions") or []
+            clock = (dt.strftime("%H:%M:%S")
+                     if not competitions or competitions[0].get("timeValid", True) else None)
+            key = f"espn:college:{path.replace('/', ':')}:{item['id']}"
+            found[key] = event(key, sport, league, item["name"], utc_day, clock, espn_status(item))
+    return list(found.values())
+
+
+def espn_months(start, end, path):
+    months = sorted({d.strftime("%Y%m") for d in window_days(
+        start - timedelta(days=1), end + timedelta(days=1))})
+    found = {}
+    for month in months:
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/{path}/scoreboard"
+               f"?dates={month}&limit=1000")
+        data = get_json(url)
+        items = data.get("events")
+        if not isinstance(items, list) or len(items) >= 1000:
+            raise ValueError(f"Unexpected or possibly truncated {path} scoreboard")
+        for item in items:
+            found[str(item["id"])] = item
+    return list(found.values())
+
+
+def tournament_window(item, start, end):
+    if not item.get("date"):
+        return None
+    first = parse_instant(item["date"]).date()
+    last = parse_instant(item.get("endDate") or item["date"]).date()
+    if first > end or last < start:
+        return None
+    return first, last, max(first, start).isoformat()
+
+
+def tournament_summary(key, sport, league, item, bounds):
+    first, last, display_day = bounds
+    title = item["name"] + (" (tournament ongoing)" if display_day != first.isoformat() else "")
+    row = event(key, sport, league, title, display_day, None, espn_status(item))
+    row["tournament_start_utc"] = first.isoformat()
+    row["tournament_end_utc"] = last.isoformat()
+    return row
+
+
+def tennis_competitor(competitor):
+    return ((competitor.get("athlete") or {}).get("displayName")
+            or (competitor.get("roster") or {}).get("displayName")
+            or competitor.get("displayName") or "TBD")
+
+
+def tennis_tour(start, end, *, tour, league):
+    found = {}
+    for tournament in espn_months(start, end, f"tennis/{tour}"):
+        bounds = tournament_window(tournament, start, end)
+        if bounds is None:
+            continue
+        matches_in_window = False
+        for group in tournament.get("groupings", []):
+            draw = (group.get("grouping") or {}).get("displayName", "")
+            normalized = draw.lower().replace("’", "'")
+            if tour == "atp":
+                include = normalized.startswith("men's") or normalized.startswith("mixed")
+            else:
+                include = normalized.startswith("women's")
+            if not include:
+                continue
+            for match in group.get("competitions", []):
+                if not match.get("date") or not match.get("id"):
+                    continue
+                dt = parse_instant(match["date"])
+                utc_day = dt.date().isoformat()
+                if not in_window(utc_day, start, end):
+                    continue
+                competitors = match.get("competitors") or []
+                if len(competitors) < 2:
+                    continue
+                names = [tennis_competitor(c) for c in competitors[:2]]
+                round_name = (match.get("round") or {}).get("displayName")
+                label = ", ".join(part for part in (draw, round_name) if part)
+                title = f"{names[0]} vs {names[1]} - {tournament['name']} ({label})"
+                key = f"espn:tennis:{tour}:{tournament['id']}:{match['id']}"
+                clock = dt.strftime("%H:%M:%S") if match.get("timeValid", True) else None
+                found[key] = event(key, "Tennis", league, title, utc_day, clock, espn_status(match))
+                matches_in_window = True
+        if not matches_in_window:
+            key = f"espn:tennis:{tour}:{tournament['id']}:window"
+            found[key] = tournament_summary(key, "Tennis", league, tournament, bounds)
+    return list(found.values())
+
+
+GOLF_TOURS = {
+    "pga": "PGA Tour", "lpga": "LPGA Tour", "eur": "DP World Tour",
+    "liv": "LIV Golf", "champions-tour": "Champions Tour", "ntw": "Korn Ferry Tour",
+}
+
+
+def golf_tour(start, end, *, tour, league):
+    found = {}
+    for tournament in espn_months(start, end, f"golf/{tour}"):
+        bounds = tournament_window(tournament, start, end)
+        if bounds is None:
+            continue
+        key = f"espn:golf:{tournament['id']}"
+        found[key] = tournament_summary(key, "Golf", league, tournament, bounds)
+    return list(found.values())
+
+
+SOURCES.update({
+    "MLB": "https://statsapi.mlb.com/",
+    "College Football": "https://www.espn.com/college-football/",
+    "Men's College Basketball": "https://www.espn.com/mens-college-basketball/",
+    "Women's College Basketball": "https://www.espn.com/womens-college-basketball/",
+    "College Baseball": "https://www.espn.com/college-baseball/",
+    "ATP Tennis": "https://www.espn.com/tennis/",
+    "WTA Tennis": "https://www.espn.com/tennis/",
+    **{name: "https://www.espn.com/golf/" for name in GOLF_TOURS.values()},
+})
+
+
+
 FETCHERS = {
     "Premier League": premier_league, "NFL": nfl,
     "Formula 1": formula_one, "MotoGP": motogp,
     "NASCAR Cup Series": nascar_cup, "UFC": ufc, "NHL": nhl, "NBA": nba,
+    "MLB": mlb,
+    "College Football": partial(college_scoreboard, path="football/college-football",
+                                league="College Football", sport="American Football", group=90),
+    "Men's College Basketball": partial(college_scoreboard, path="basketball/mens-college-basketball",
+                                        league="Men's College Basketball", sport="Basketball", group=50),
+    "Women's College Basketball": partial(college_scoreboard, path="basketball/womens-college-basketball",
+                                          league="Women's College Basketball", sport="Basketball", group=50),
+    "College Baseball": partial(college_scoreboard, path="baseball/college-baseball",
+                               league="College Baseball", sport="Baseball"),
+    "ATP Tennis": partial(tennis_tour, tour="atp", league="ATP Tennis"),
+    "WTA Tennis": partial(tennis_tour, tour="wta", league="WTA Tennis"),
+    **{name: partial(golf_tour, tour=tour, league=name) for tour, name in GOLF_TOURS.items()},
 }
 
 
 def main():
+    global RUN_DEADLINE
+    RUN_DEADLINE = time.monotonic() + 540
     now = datetime.now(UTC)
     start, end = now.date(), now.date() + timedelta(days=6)
     events, failed = [], []
@@ -408,6 +613,10 @@ def main():
         print("No usable events after a source failure. Existing schedule retained.", file=sys.stderr)
         return 1
 
+    unique = {}
+    for item in events:
+        unique.setdefault(str(item["id"]), item)
+    events = list(unique.values())
     events.sort(key=lambda e: (e["date_utc"], e.get("time_utc") or "", e["league"], str(e["id"])))
     payload = {
         "generated_at_utc": now.isoformat().replace("+00:00", "Z"),
