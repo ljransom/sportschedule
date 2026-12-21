@@ -20,6 +20,9 @@ SOURCES = {
     "NFL": "https://github.com/nflverse/nfldata",
     "Formula 1": "https://api.jolpi.ca/docs/",
     "MotoGP": "https://github.com/robschmitt/MotoGP-API",
+    "NASCAR Cup Series": "https://www.nascar.com/",
+    "UFC": "https://www.espn.com/mma/league/_/name/ufc",
+    "NHL": "https://www.nhl.com/", "NBA": "https://www.espn.com/nba/",
 }
 NFL_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 MOTO_URL = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={year}"
@@ -235,9 +238,143 @@ def motogp(start, end):
     return result
 
 
+def nhl_team(team):
+    place = (team.get("placeName") or {}).get("default", "")
+    name = (team.get("commonName") or {}).get("default", "")
+    return " ".join(part for part in (place, name) if part) or team.get("abbrev", "Unknown")
+
+
+def nhl(start, end):
+    # NHL returns seven local calendar dates per request. Include the prior
+    # date because late North American games can fall on the next UTC date.
+    found = {}
+    for day in (start - timedelta(days=1), end):
+        data = get_json(f"https://api-web.nhle.com/v1/schedule/{day.isoformat()}")
+        weeks = data.get("gameWeek")
+        if not isinstance(weeks, list):
+            raise ValueError("Unexpected NHL schedule response")
+        for entry in weeks:
+            for game in entry.get("games", []):
+                stamp = game.get("startTimeUTC")
+                if stamp:
+                    dt = parse_instant(stamp)
+                    utc_day, clock = dt.date().isoformat(), dt.strftime("%H:%M:%S")
+                else:
+                    utc_day, clock = entry["date"], None
+                if not in_window(utc_day, start, end):
+                    continue
+                key = "nhl:" + str(game["id"])
+                state = game.get("gameState")
+                status = {"LIVE": "LIVE", "CRIT": "LIVE", "OFF": "FT",
+                          "FINAL": "FT"}.get(state, "NS")
+                schedule_state = game.get("gameScheduleState")
+                if schedule_state in ("PPD", "POSTPONED"):
+                    status = "PST"
+                elif schedule_state in ("CNCL", "CANCELLED", "CANCELED"):
+                    status = "CANC"
+                away, home = nhl_team(game["awayTeam"]), nhl_team(game["homeTeam"])
+                found[key] = event(key, "Ice Hockey", "NHL", f"{away} @ {home}",
+                                   utc_day, clock, status)
+    return list(found.values())
+
+
+def espn_status(item):
+    status = (item.get("status") or {}).get("type") or {}
+    name = status.get("name", "")
+    if "POSTPON" in name:
+        return "PST"
+    if "CANCEL" in name:
+        return "CANC"
+    if status.get("completed") or status.get("state") == "post":
+        return "FT"
+    if status.get("state") == "in":
+        return "LIVE"
+    return "NS"
+
+
+def espn_monthly(start, end, sport_path, league, sport, prefix):
+    # ESPN's NBA scoreboard rejects a YYYYMMDD-YYYYMMDD range. Monthly
+    # queries cover the UTC window, including local-date boundary days.
+    months = sorted({d.strftime("%Y%m") for d in window_days(
+        start - timedelta(days=1), end + timedelta(days=1))})
+    found = {}
+    for month in months:
+        url = (f"https://site.api.espn.com/apis/site/v2/sports/{sport_path}/scoreboard"
+               f"?dates={month}&limit=1000")
+        data = get_json(url)
+        items = data.get("events")
+        if not isinstance(items, list):
+            raise ValueError(f"Unexpected ESPN {league} scoreboard response")
+        for item in items:
+            if not item.get("date"):
+                continue
+            dt = parse_instant(item["date"])
+            utc_day = dt.date().isoformat()
+            if not in_window(utc_day, start, end):
+                continue
+            competitions = item.get("competitions") or []
+            valid_time = not competitions or competitions[0].get("timeValid", True)
+            clock = dt.strftime("%H:%M:%S") if valid_time else None
+            key = f"espn:{prefix}:{item['id']}"
+            found[key] = event(key, sport, league, item["name"], utc_day, clock,
+                               espn_status(item))
+    return list(found.values())
+
+
+def nba(start, end):
+    return espn_monthly(start, end, "basketball/nba", "NBA", "Basketball", "nba")
+
+
+def ufc(start, end):
+    # One event per UFC card, using ESPN's scheduled event start.
+    return espn_monthly(start, end, "mma/ufc", "UFC", "MMA", "ufc")
+
+
+def nascar_cup(start, end):
+    found = {}
+    years = sorted({d.year for d in window_days(
+        start - timedelta(days=1), end + timedelta(days=1))})
+    for year in years:
+        races = get_json(f"https://cf.nascar.com/cacher/{year}/1/race_list_basic.json")
+        if not isinstance(races, list) or not races:
+            raise ValueError(f"NASCAR Cup season {year} is unavailable")
+        for race in races:
+            if race.get("series_id") != 1 or race.get("race_type_id") not in (1, 2):
+                continue
+            name = (race.get("race_name") or "").strip()
+            # The Daytona Duels set the starting field for the Cup race.
+            if race.get("is_qualifying_race") or "duel" in name.lower():
+                continue
+            starts = [
+                run["start_time_utc"] for run in (race.get("schedule") or [])
+                if run.get("run_type") == 3 and run.get("start_time_utc")
+            ]
+            if starts:
+                # NASCAR labels this field UTC, but often omits the Z suffix.
+                dt = datetime.fromisoformat(min(starts).replace("Z", "+00:00"))
+                dt = dt.replace(tzinfo=UTC) if dt.tzinfo is None else dt.astimezone(UTC)
+                utc_day, clock = dt.date().isoformat(), dt.strftime("%H:%M:%S")
+            else:
+                # A published race date may precede the UTC start-time listing.
+                raw_day = race.get("race_date") or race.get("date_scheduled")
+                if not raw_day:
+                    continue
+                utc_day, clock = date.fromisoformat(raw_day[:10]).isoformat(), None
+            if not in_window(utc_day, start, end):
+                continue
+            key = "nascar:cup:" + str(race["race_id"])
+            winner = race.get("winner_driver_id")
+            status = "FT" if winner not in (None, 0, -1) else "NS"
+            found[key] = event(key, "Motorsport", "NASCAR Cup Series", name,
+                               utc_day, clock, status)
+    return list(found.values())
+
+
+
 FETCHERS = {
     "Premier League": premier_league, "NFL": nfl,
     "Formula 1": formula_one, "MotoGP": motogp,
+    "NASCAR Cup Series": nascar_cup, "UFC": ufc, "NHL": nhl, "NBA": nba,
 }
 
 
