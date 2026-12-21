@@ -23,6 +23,7 @@ RUN_DEADLINE = None
 OUTPUT = Path(__file__).resolve().parent / "schedule.json"
 SOURCES = {
     "Premier League": "https://github.com/openfootball/football.json",
+    "EFL Championship": "https://github.com/openfootball/football.json",
     "NFL": "https://github.com/nflverse/nfldata",
     "Formula 1": "https://api.jolpi.ca/docs/",
     "MotoGP": "https://github.com/robschmitt/MotoGP-API",
@@ -128,17 +129,17 @@ def window_days(start, end):
     return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
-def premier_league(start, end):
+def english_league(start, end, *, league, division, id_prefix):
     # OpenFootball stores English fixtures in local time unless an offset is supplied.
     days = window_days(start - timedelta(days=1), end + timedelta(days=1))
     seasons = sorted({d.year if d.month >= 7 else d.year - 1 for d in days})
     result = []
     for year in seasons:
         season = f"{year}-{str(year + 1)[-2:]}"
-        data = get_json(f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/en.1.json")
+        data = get_json(f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/en.{division}.json")
         matches = data.get("matches")
         if not isinstance(matches, list) or not matches:
-            raise ValueError(f"Premier League season {season} is unavailable")
+            raise ValueError(f"{league} season {season} is unavailable")
         for match in matches:
             if not match.get("date"):
                 continue
@@ -148,9 +149,18 @@ def premier_league(start, end):
             home, away = match["team1"], match["team2"]
             score = match.get("score") or {}
             status = "FT" if score.get("ft") is not None else "NS"
-            result.append(event("pl:" + stable_id(season, home, away), "Football",
-                                "Premier League", f"{home} vs {away}", day, clock, status))
+            result.append(event(id_prefix + ":" + stable_id(season, home, away), "Football",
+                                league, f"{home} vs {away}", day, clock, status))
     return result
+
+
+def premier_league(start, end):
+    return english_league(start, end, league="Premier League", division=1, id_prefix="pl")
+
+
+def efl_championship(start, end):
+    return english_league(start, end, league="EFL Championship", division=2,
+                          id_prefix="efl-championship")
 
 
 NFL_TEAMS = {
@@ -1106,7 +1116,7 @@ SOURCES.update({
 
 
 FETCHERS = {
-    "Premier League": premier_league, "NFL": nfl,
+    "Premier League": premier_league, "EFL Championship": efl_championship, "NFL": nfl,
     "Boxing": boxing,
     "ROH TV": partial(roh_tvmaze, show_id=25153, group="ROH TV"),
     "ROH PPV": partial(roh_tvmaze, show_id=50187, group="ROH PPV"),
