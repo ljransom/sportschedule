@@ -2,19 +2,25 @@ name: Update Sports Schedule
 
 on:
   schedule:
-    # Runs daily at 04:17 UTC
     - cron: '17 4 * * *'
-  workflow_dispatch: # Adds a manual "Run workflow" button
+  workflow_dispatch:
 
 permissions:
-  contents: write # Lets the workflow commit schedule.json
+  contents: write
+
+concurrency:
+  group: update-sports-schedule-main
+  cancel-in-progress: false
 
 jobs:
   build-schedule:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repo
+      - name: Checkout latest main
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -28,9 +34,26 @@ jobs:
         run: python update_schedule.py
 
       - name: Commit updated schedule.json
+        shell: bash
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add schedule.json
-          git diff --staged --quiet || git commit -m "Update weekly sports schedule"
-          git push
+          if git diff --staged --quiet; then
+            echo "No schedule changes to commit"
+            exit 0
+          fi
+          git commit -m "Update weekly sports schedule"
+
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              git fetch origin main
+              git rebase FETCH_HEAD
+              sleep 2
+            fi
+          done
+          echo "Push failed after three attempts" >&2
+          exit 1
