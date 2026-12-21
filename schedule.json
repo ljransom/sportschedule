@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-21T23:42:43.442197Z",
+  "generated_at_utc": "2026-12-21T23:55:53.204924Z",
   "window_utc": {
     "start": "2026-12-21",
     "end": "2026-12-27"
@@ -7,6 +7,7 @@
   "source": "multi-source",
   "sources": {
     "Premier League": "https://github.com/openfootball/football.json",
+    "EFL Championship": "https://github.com/openfootball/football.json",
     "NFL": "https://github.com/nflverse/nfldata",
     "Formula 1": "https://api.jolpi.ca/docs/",
     "MotoGP": "https://github.com/robschmitt/MotoGP-API",
@@ -2355,7 +2356,7 @@
       "title": "East West Phantoms at Western Illinois Leathernecks",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null,
       "gender": "men",
       "home_team": "Western Illinois Leathernecks",
@@ -2382,7 +2383,7 @@
       "title": "Seattle U Redhawks at Idaho Vandals",
       "date_utc": "2026-12-21",
       "time_utc": "22:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null,
       "gender": "women",
       "home_team": "Idaho Vandals",
@@ -8611,12 +8612,132 @@
       "thumb": null
     },
     {
+      "id": "efl-championship:27c643334d74bfd7257b",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Sheffield United FC vs Middlesbrough FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:a23529d4d2d8a75d5394",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Bolton Wanderers FC vs Burnley FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
       "id": "pl:29bf2e5cf86691e4f813",
       "sport": "Football",
       "league": "Premier League",
       "title": "Aston Villa FC vs Leeds United FC",
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:1eb202af5105939367f9",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Cardiff City FC vs Millwall FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:22901021f11f79f3e9e9",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Charlton Athletic FC vs Southampton FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:3e3021293ea17f0d5dff",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Lincoln City FC vs West Bromwich Albion FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:49ffbdc7b1b5be0dfc1a",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Portsmouth FC vs Watford FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:61970e9993e3845e9fe4",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Preston North End FC vs Derby County FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:76840b68b7c06158063b",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Wolverhampton Wanderers FC vs Swansea City AFC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:9356cd0fcbba6bb4b0e6",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Queens Park Rangers FC vs Bristol City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:99bab17074738d86a892",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Blackburn Rovers FC vs Birmingham City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:f9bfcfcb356cd6e89ee8",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Stoke City FC vs Wrexham AFC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null
+    },
+    {
+      "id": "efl-championship:fdd2870f09c7e3c75bf7",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "West Ham United FC vs Norwich City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null
     },
