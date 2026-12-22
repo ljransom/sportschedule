@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T11:30:57.705884Z",
+  "generated_at_utc": "2026-12-22T14:30:53.399057Z",
   "window_utc": {
     "start": "2026-12-22",
     "end": "2026-12-28"
@@ -5920,7 +5920,7 @@
       "league": "Boxing",
       "title": "Boxing card - Cédric Doumbé vs Jake Paul",
       "date_utc": "2026-12-24",
-      "time_utc": "15:00:00",
+      "time_utc": "15:15:00",
       "status": "NS",
       "thumb": null,
       "time_basis": "card_start",
