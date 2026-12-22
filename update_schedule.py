@@ -118,7 +118,32 @@ def event(key, sport, league, title, day, clock, status="NS"):
     return {
         "id": key, "sport": sport, "league": league, "title": title,
         "date_utc": day, "time_utc": clock, "status": status, "thumb": None,
+        "home_logo": None, "away_logo": None,
     }
+
+
+def logo_url(value):
+    """Accept HTTPS image URLs supplied by a schedule source."""
+    return value if isinstance(value, str) and value.startswith("https://") else None
+
+
+def espn_team_logos(row, item):
+    """Attach the home and away team logos from an ESPN competition."""
+    for competition in item.get("competitions") or []:
+        for competitor in competition.get("competitors") or []:
+            side = competitor.get("homeAway")
+            team = competitor.get("team") or {}
+            if side not in ("home", "away") or not isinstance(team, dict):
+                continue
+            url = logo_url(team.get("logo"))
+            if not url:
+                for image in team.get("logos") or []:
+                    if isinstance(image, dict) and logo_url(image.get("href")):
+                        url = logo_url(image["href"])
+                        break
+            if url:
+                row[side + "_logo"] = url
+    return row
 
 
 def in_window(day, start, end):
@@ -179,11 +204,29 @@ NFL_TEAMS = {
 }
 
 
+@lru_cache(maxsize=1)
+def nfl_logos():
+    # The nflverse team metadata table supplies URLs by team abbreviation.
+    try:
+        text = get_text("https://raw.githubusercontent.com/nflverse/nflfastR-data/master/teams_colors_logos.csv")
+        return {row["team_abbr"]: logo_url(row.get("team_logo_espn"))
+                for row in csv.DictReader(io.StringIO(text)) if row.get("team_abbr")}
+    except Exception:
+        METADATA_WARNINGS.add("NFL team logos unavailable")
+        return {}
+
+
+def nfl_team_logo(abbr, logos):
+    aliases = {"LA": "LAR", "WAS": "WSH"}
+    return logos.get(abbr) or logos.get(aliases.get(abbr))
+
+
 def nfl(start, end):
     reader = csv.DictReader(io.StringIO(get_text(NFL_URL)))
     required = {"game_id", "gameday", "gametime", "away_team", "home_team", "home_score", "away_score"}
     if not required.issubset(reader.fieldnames or []):
         raise ValueError("Unexpected nflverse schedule columns")
+    logos = nfl_logos()
     result = []
     for row in reader:
         if not row["gameday"]:
@@ -195,7 +238,9 @@ def nfl(start, end):
         away, home = row["away_team"], row["home_team"]
         title = f"{NFL_TEAMS.get(away, away)} @ {NFL_TEAMS.get(home, home)}"
         status = "FT" if row["home_score"] and row["away_score"] else "NS"
-        result.append(event("nfl:" + row["game_id"], "NFL", "NFL", title, day, clock, status))
+        item = event("nfl:" + row["game_id"], "NFL", "NFL", title, day, clock, status)
+        item.update(home_logo=nfl_team_logo(home, logos), away_logo=nfl_team_logo(away, logos))
+        result.append(item)
     return result
 
 
@@ -310,6 +355,8 @@ def nhl(start, end):
                 away, home = nhl_team(game["awayTeam"]), nhl_team(game["homeTeam"])
                 found[key] = event(key, "Ice Hockey", "NHL", f"{away} @ {home}",
                                    utc_day, clock, status)
+                found[key].update(home_logo=logo_url(game["homeTeam"].get("logo")),
+                                  away_logo=logo_url(game["awayTeam"].get("logo")))
     return list(found.values())
 
 
@@ -353,6 +400,7 @@ def espn_monthly(start, end, sport_path, league, sport, prefix):
             key = f"espn:{prefix}:{item['id']}"
             found[key] = event(key, sport, league, item["name"], utc_day, clock,
                                espn_status(item))
+            espn_team_logos(found[key], item)
     return list(found.values())
 
 
@@ -440,6 +488,10 @@ def mlb(start, end):
             away, home = teams["away"]["team"]["name"], teams["home"]["team"]["name"]
             key = "mlb:" + str(game["gamePk"])
             found[key] = event(key, "Baseball", "MLB", f"{away} @ {home}", utc_day, clock, status)
+            for side in ("home", "away"):
+                team_id = (teams[side].get("team") or {}).get("id")
+                if isinstance(team_id, int) and team_id > 0:
+                    found[key][side + "_logo"] = f"https://www.mlbstatic.com/team-logos/{team_id}.svg"
     return list(found.values())
 
 
@@ -600,6 +652,7 @@ def college_scoreboard(start, end, *, path, league, sport, group=None):
                      if not competitions or competitions[0].get("timeValid", True) else None)
             key = f"espn:college:{path.replace('/', ':')}:{item['id']}"
             row = event(key, sport, league, item["name"], utc_day, clock, espn_status(item))
+            espn_team_logos(row, item)
             if path in BASKETBALL_PATHS:
                 season_year = (item.get("season") or {}).get("year")
                 if not isinstance(season_year, int):
