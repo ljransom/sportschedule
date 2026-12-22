@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T17:29:17.267649Z",
+  "generated_at_utc": "2026-12-22T17:49:48.450422Z",
   "window_utc": {
     "start": "2026-12-22",
     "end": "2026-12-28"
@@ -37,8 +37,10 @@
     "ROH TV": "https://www.tvmaze.com/shows/25153/ring-of-honor-wrestling",
     "ROH PPV": "https://www.tvmaze.com/shows/50187/ring-of-honor-ppv"
   },
-  "partial_fallback": false,
-  "failed_leagues": [],
+  "partial_fallback": true,
+  "failed_leagues": [
+    "MotoGP"
+  ],
   "metadata_warnings": [],
   "filter_options": {
     "college_basketball": {
@@ -1719,7 +1721,7 @@
       "title": "Campbell Fighting Camels at Richmond Spiders",
       "date_utc": "2026-12-22",
       "time_utc": "16:00:00",
-      "status": "LIVE",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/257.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
@@ -6610,8 +6612,8 @@
       "time_utc": "12:30:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
     },
     {
       "id": "efl-championship:a23529d4d2d8a75d5394",
@@ -6622,8 +6624,8 @@
       "time_utc": "12:30:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
     },
     {
       "id": "pl:29bf2e5cf86691e4f813",
@@ -6634,8 +6636,8 @@
       "time_utc": "12:30:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
     },
     {
       "id": "efl-championship:1eb202af5105939367f9",
@@ -6646,8 +6648,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
     },
     {
       "id": "efl-championship:22901021f11f79f3e9e9",
@@ -6658,8 +6660,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
     },
     {
       "id": "efl-championship:3e3021293ea17f0d5dff",
@@ -6670,8 +6672,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
     },
     {
       "id": "efl-championship:49ffbdc7b1b5be0dfc1a",
@@ -6682,8 +6684,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
     },
     {
       "id": "efl-championship:61970e9993e3845e9fe4",
@@ -6694,8 +6696,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
     },
     {
       "id": "efl-championship:76840b68b7c06158063b",
@@ -6706,8 +6708,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
     },
     {
       "id": "efl-championship:9356cd0fcbba6bb4b0e6",
@@ -6718,8 +6720,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
     },
     {
       "id": "efl-championship:99bab17074738d86a892",
@@ -6730,8 +6732,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
     },
     {
       "id": "efl-championship:f9bfcfcb356cd6e89ee8",
@@ -6742,8 +6744,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
     },
     {
       "id": "efl-championship:fdd2870f09c7e3c75bf7",
@@ -6754,8 +6756,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
     },
     {
       "id": "pl:1a0888108f3bab692192",
@@ -6766,8 +6768,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
     },
     {
       "id": "pl:3f70303b7fc1c6d16b81",
@@ -6778,8 +6780,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
     },
     {
       "id": "pl:9c5369e5e866b531d58c",
@@ -6790,8 +6792,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
     },
     {
       "id": "pl:b1b676a8631f7ac1e788",
@@ -6802,8 +6804,8 @@
       "time_utc": "15:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
     },
     {
       "id": "espn:college:football:college-football:401874417",
@@ -6826,8 +6828,8 @@
       "time_utc": "17:30:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
     },
     {
       "id": "espn:nba:401910187",
@@ -6862,8 +6864,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
     },
     {
       "id": "espn:college:football:college-football:401874419",
@@ -7233,8 +7235,8 @@
       "time_utc": "14:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
     },
     {
       "id": "pl:b12119afe86b2ec1575a",
@@ -7245,8 +7247,8 @@
       "time_utc": "16:30:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/360.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/393.png"
     },
     {
       "id": "nfl:2026_16_ARI_NO",
@@ -7358,8 +7360,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
-      "home_logo": null,
-      "away_logo": null
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/384.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/359.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911260",
