@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T15:30:50.213776Z",
+  "generated_at_utc": "2026-12-22T16:55:59.038214Z",
   "window_utc": {
     "start": "2026-12-22",
     "end": "2026-12-28"
@@ -37,8 +37,10 @@
     "ROH TV": "https://www.tvmaze.com/shows/25153/ring-of-honor-wrestling",
     "ROH PPV": "https://www.tvmaze.com/shows/50187/ring-of-honor-ppv"
   },
-  "partial_fallback": false,
-  "failed_leagues": [],
+  "partial_fallback": true,
+  "failed_leagues": [
+    "MotoGP"
+  ],
   "metadata_warnings": [],
   "filter_options": {
     "college_basketball": {
@@ -1597,7 +1599,7 @@
       "title": "Campbell Fighting Camels at Richmond Spiders",
       "date_utc": "2026-12-22",
       "time_utc": "16:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
       "gender": "women",
       "home_team": "Richmond Spiders",
@@ -1625,7 +1627,7 @@
       "title": "UMass Lowell River Hawks at Northeastern Huskies",
       "date_utc": "2026-12-22",
       "time_utc": "16:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
       "gender": "women",
       "home_team": "Northeastern Huskies",
