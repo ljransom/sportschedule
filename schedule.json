@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T16:55:59.038214Z",
+  "generated_at_utc": "2026-12-22T17:23:19.404946Z",
   "window_utc": {
     "start": "2026-12-22",
     "end": "2026-12-28"
@@ -37,10 +37,8 @@
     "ROH TV": "https://www.tvmaze.com/shows/25153/ring-of-honor-wrestling",
     "ROH PPV": "https://www.tvmaze.com/shows/50187/ring-of-honor-ppv"
   },
-  "partial_fallback": true,
-  "failed_leagues": [
-    "MotoGP"
-  ],
+  "partial_fallback": false,
+  "failed_leagues": [],
   "metadata_warnings": [],
   "filter_options": {
     "college_basketball": {
@@ -193,6 +191,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2294.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/333.png",
       "gender": "men",
       "home_team": "Iowa Hawkeyes",
       "away_team": "Alabama Crimson Tide",
@@ -221,6 +221,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png",
       "gender": "men",
       "home_team": "Florida Gators",
       "away_team": "Florida A&M Rattlers",
@@ -249,6 +251,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2641.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
       "gender": "men",
       "home_team": "Texas Tech Red Raiders",
       "away_team": "Duke Blue Devils",
@@ -277,6 +281,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/325.png",
       "gender": "men",
       "home_team": "Pittsburgh Panthers",
       "away_team": "Cleveland State Vikings",
@@ -305,6 +311,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/257.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/322.png",
       "gender": "men",
       "home_team": "Richmond Spiders",
       "away_team": "Lafayette Leopards",
@@ -333,6 +341,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2511.png",
       "gender": "men",
       "home_team": "West Georgia Wolves",
       "away_team": "Queens University Royals",
@@ -361,6 +371,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
       "gender": "men",
       "home_team": "Florida Gulf Coast Eagles",
       "away_team": "Abilene Christian Wildcats",
@@ -389,6 +401,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2724.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
       "gender": "men",
       "home_team": "Wichita State Shockers",
       "away_team": "Jacksonville State Gamecocks",
@@ -417,6 +431,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2272.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2352.png",
       "gender": "men",
       "home_team": "High Point Panthers",
       "away_team": "Loyola Maryland Greyhounds",
@@ -445,6 +461,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/277.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2569.png",
       "gender": "men",
       "home_team": "West Virginia Mountaineers",
       "away_team": "South Carolina State Bulldogs",
@@ -473,6 +491,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/56.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2627.png",
       "gender": "men",
       "home_team": "Stetson Hatters",
       "away_team": "Tarleton State Texans",
@@ -501,6 +521,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2453.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2697.png",
       "gender": "men",
       "home_team": "North Alabama Lions",
       "away_team": "West Florida Argonauts",
@@ -529,6 +551,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2460.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/71.png",
       "gender": "men",
       "home_team": "Northern Iowa Panthers",
       "away_team": "Bradley Braves",
@@ -556,6 +580,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2405.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/172.png",
       "gender": "men",
       "home_team": "Monmouth Hawks",
       "away_team": "Cornell Big Red",
@@ -584,6 +610,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2492.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2514.png",
       "gender": "men",
       "home_team": "Pepperdine Waves",
       "away_team": "Quinnipiac Bobcats",
@@ -612,6 +640,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2275.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2083.png",
       "gender": "men",
       "home_team": "Hofstra Pride",
       "away_team": "Bucknell Bison",
@@ -640,6 +670,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/338.png",
+      "away_logo": "https://a.espncdn.com/guid/68619089-939f-1b03-dae7-fcb04d8bcadc/logos/default.png",
       "gender": "men",
       "home_team": "Kennesaw State Owls",
       "away_team": "Reinhardt Eagles",
@@ -667,6 +699,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/47.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2437.png",
       "gender": "men",
       "home_team": "Howard Bison",
       "away_team": "Omaha Mavericks",
@@ -694,7 +728,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
     },
     {
       "id": "espn:nba:401910160",
@@ -704,7 +740,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png"
     },
     {
       "id": "espn:nba:401910161",
@@ -714,7 +752,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png"
     },
     {
       "id": "nhl:2026020586",
@@ -724,7 +764,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg"
     },
     {
       "id": "nhl:2026020587",
@@ -734,7 +776,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401913909",
@@ -745,6 +789,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2697.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2453.png",
       "gender": "women",
       "home_team": "West Florida Argonauts",
       "away_team": "North Alabama Lions",
@@ -773,6 +819,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2217.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2771.png",
       "gender": "women",
       "home_team": "Fairfield Stags",
       "away_team": "Merrimack Warriors",
@@ -800,6 +848,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2368.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/314.png",
       "gender": "women",
       "home_team": "Marist Red Foxes",
       "away_team": "Iona Gaels",
@@ -827,6 +877,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/112358.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Long Island University Sharks",
       "away_team": "Berkeley Knights",
@@ -854,6 +906,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2197.png",
       "gender": "women",
       "home_team": "Northwestern Wildcats",
       "away_team": "Eastern Illinois Panthers",
@@ -882,6 +936,8 @@
       "time_utc": "00:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2870.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
       "gender": "women",
       "home_team": "Purdue Fort Wayne Mastodons",
       "away_team": "Bowling Green Falcons",
@@ -910,6 +966,8 @@
       "time_utc": "00:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2466.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2545.png",
       "gender": "men",
       "home_team": "Northwestern State Demons",
       "away_team": "SE Louisiana Lions",
@@ -937,6 +995,8 @@
       "time_utc": "00:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2837.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2377.png",
       "gender": "men",
       "home_team": "East Texas A&M Lions",
       "away_team": "McNeese Cowboys",
@@ -964,6 +1024,8 @@
       "time_utc": "00:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/292.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2320.png",
       "gender": "men",
       "home_team": "UT Rio Grande Valley Vaqueros",
       "away_team": "Lamar Cardinals",
@@ -990,7 +1052,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:30:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
     },
     {
       "id": "espn:nba:401910163",
@@ -1000,7 +1064,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "00:30:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401920094",
@@ -1011,6 +1077,8 @@
       "time_utc": "00:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2320.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2466.png",
       "gender": "women",
       "home_team": "Lamar Cardinals",
       "away_team": "Northwestern State Lady Demons",
@@ -1038,6 +1106,8 @@
       "time_utc": "00:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Louisiana Tech Lady Techsters",
       "away_team": "Central Baptist Mustangs",
@@ -1065,6 +1135,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/251.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
       "gender": "men",
       "home_team": "Texas Longhorns",
       "away_team": "Prairie View A&M Panthers",
@@ -1093,6 +1165,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2306.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2815.png",
       "gender": "men",
       "home_team": "Kansas State Wildcats",
       "away_team": "Lindenwood Lions",
@@ -1121,6 +1195,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2643.png",
       "gender": "men",
       "home_team": "North Carolina Tar Heels",
       "away_team": "The Citadel Bulldogs",
@@ -1149,6 +1225,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2046.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/288.png",
       "gender": "men",
       "home_team": "Austin Peay Governors",
       "away_team": "Lipscomb Bisons",
@@ -1177,6 +1255,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/3084.png",
+      "away_logo": "https://a.espncdn.com/guid/593f7eb2-a40e-34c5-9f07-a4e8d4da61b7/logos/default.png",
       "gender": "men",
       "home_team": "Utah Valley Wolverines",
       "away_team": "Justice Lions",
@@ -1204,6 +1284,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/357.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2617.png",
       "gender": "men",
       "home_team": "Texas A&M-Corpus Christi Islanders",
       "away_team": "Stephen F. Austin Lumberjacks",
@@ -1231,6 +1313,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2571.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2739.png",
       "gender": "men",
       "home_team": "South Dakota State Jackrabbits",
       "away_team": "Green Bay Phoenix",
@@ -1259,6 +1343,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
       "gender": "men",
       "home_team": "Oregon State Beavers",
       "away_team": "New Mexico Lobos",
@@ -1287,6 +1373,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Southern Indiana Screaming Eagles",
       "away_team": "Wright State-Lake Lakers",
@@ -1313,7 +1401,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "01:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
     },
     {
       "id": "espn:nba:401910165",
@@ -1323,7 +1413,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "01:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
     },
     {
       "id": "espn:nba:401910166",
@@ -1333,7 +1425,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "01:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
     },
     {
       "id": "wrestling:tv:1:2026-12-21",
@@ -1344,6 +1438,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "Netflix (U.S.)",
@@ -1360,6 +1456,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/248.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/239.png",
       "gender": "women",
       "home_team": "Houston Cougars",
       "away_team": "Baylor Bears",
@@ -1387,6 +1485,8 @@
       "time_utc": "01:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2031.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/418.png",
       "gender": "women",
       "home_team": "Little Rock Trojans",
       "away_team": "Hendrix Warriors",
@@ -1413,7 +1513,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "01:15:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401942284",
@@ -1424,6 +1526,8 @@
       "time_utc": "01:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/166.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "New Mexico State Aggies",
       "away_team": "Nelson American Indian Warriors",
@@ -1451,6 +1555,8 @@
       "time_utc": "02:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2459.png",
       "gender": "men",
       "home_team": "Arizona Wildcats",
       "away_team": "Northern Illinois Huskies",
@@ -1479,6 +1585,8 @@
       "time_utc": "02:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/149.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Montana Grizzlies",
       "away_team": "Providence (MT) Argonauts",
@@ -1506,6 +1614,8 @@
       "time_utc": "02:00:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2287.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2057.png",
       "gender": "men",
       "home_team": "Illinois State Redbirds",
       "away_team": "Belmont Bruins",
@@ -1532,7 +1642,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "02:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401932059",
@@ -1543,6 +1655,8 @@
       "time_utc": "02:30:00",
       "status": "FT",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2638.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
       "gender": "men",
       "home_team": "UTEP Miners",
       "away_team": "Kent State Golden Flashes",
@@ -1570,7 +1684,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "03:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
     },
     {
       "id": "nhl:2026020589",
@@ -1580,7 +1696,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "03:00:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg"
     },
     {
       "id": "espn:nba:401910168",
@@ -1590,7 +1708,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "03:30:00",
       "status": "FT",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401913704",
@@ -1601,6 +1721,8 @@
       "time_utc": "16:00:00",
       "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/257.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2097.png",
       "gender": "women",
       "home_team": "Richmond Spiders",
       "away_team": "Campbell Fighting Camels",
@@ -1629,6 +1751,8 @@
       "time_utc": "16:00:00",
       "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/111.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2349.png",
       "gender": "women",
       "home_team": "Northeastern Huskies",
       "away_team": "UMass Lowell River Hawks",
@@ -1655,8 +1779,10 @@
       "title": "Charleston Southern Buccaneers at IU Indianapolis Jaguars",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2127.png",
       "gender": "men",
       "home_team": "IU Indianapolis Jaguars",
       "away_team": "Charleston Southern Buccaneers",
@@ -1683,8 +1809,10 @@
       "title": "Coastal Carolina Chanticleers at William & Mary Tribe",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2729.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/324.png",
       "gender": "men",
       "home_team": "William & Mary Tribe",
       "away_team": "Coastal Carolina Chanticleers",
@@ -1711,8 +1839,10 @@
       "title": "Western Kentucky Hilltoppers at Tulane Green Wave",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/98.png",
       "gender": "men",
       "home_team": "Tulane Green Wave",
       "away_team": "Western Kentucky Hilltoppers",
@@ -1739,8 +1869,10 @@
       "title": "Saint Mary of the Woods Pomeroys at Southeast Missouri State Redhawks",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2546.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Southeast Missouri State Redhawks",
       "away_team": "Saint Mary of the Woods Pomeroys",
@@ -1766,8 +1898,10 @@
       "title": "Georgia Southern Eagles at James Madison Dukes",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
       "gender": "women",
       "home_team": "James Madison Dukes",
       "away_team": "Georgia Southern Eagles",
@@ -1793,8 +1927,10 @@
       "title": "Boston College Eagles at Miami Hurricanes",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2390.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
       "gender": "women",
       "home_team": "Miami Hurricanes",
       "away_team": "Boston College Eagles",
@@ -1820,8 +1956,10 @@
       "title": "Marshall Thundering Herd at Northern Kentucky Norse",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/94.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
       "gender": "women",
       "home_team": "Northern Kentucky Norse",
       "away_team": "Marshall Thundering Herd",
@@ -1848,8 +1986,10 @@
       "title": "Bellevue Bruins at South Dakota Coyotes",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/233.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "South Dakota Coyotes",
       "away_team": "Bellevue Bruins",
@@ -1875,8 +2015,10 @@
       "title": "Alabama A&M Bulldogs at Marquette Golden Eagles",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/269.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png",
       "gender": "women",
       "home_team": "Marquette Golden Eagles",
       "away_team": "Alabama A&M Bulldogs",
@@ -1903,8 +2045,10 @@
       "title": "Western Michigan Broncos at Purdue Boilermakers",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2509.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
       "gender": "women",
       "home_team": "Purdue Boilermakers",
       "away_team": "Western Michigan Broncos",
@@ -1931,8 +2075,10 @@
       "title": "UT Martin Skyhawks at UAB Blazers",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/5.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2630.png",
       "gender": "women",
       "home_team": "UAB Blazers",
       "away_team": "UT Martin Skyhawks",
@@ -1959,8 +2105,10 @@
       "title": "Old Dominion Monarchs at Illinois Fighting Illini",
       "date_utc": "2026-12-22",
       "time_utc": "17:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
       "gender": "women",
       "home_team": "Illinois Fighting Illini",
       "away_team": "Old Dominion Monarchs",
@@ -1989,6 +2137,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/152.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2010.png",
       "gender": "men",
       "home_team": "NC State Wolfpack",
       "away_team": "Alabama A&M Bulldogs",
@@ -2017,6 +2167,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/119.png",
       "gender": "men",
       "home_team": "UCF Knights",
       "away_team": "Towson Tigers",
@@ -2045,6 +2197,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2529.png",
       "gender": "men",
       "home_team": "Kentucky Wildcats",
       "away_team": "Sacred Heart Pioneers",
@@ -2073,6 +2227,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2217.png",
       "gender": "men",
       "home_team": "New Hampshire Wildcats",
       "away_team": "Fairfield Stags",
@@ -2101,6 +2257,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2247.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Georgia State Panthers",
       "away_team": "Coastal Georgia Mariner",
@@ -2128,6 +2286,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
+      "away_logo": "https://a.espncdn.com/guid/b397839d-867b-397a-afae-4c2ede9e94b0/logos/default.png",
       "gender": "men",
       "home_team": "Old Dominion Monarchs",
       "away_team": "Apprentice School Builders",
@@ -2155,6 +2315,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2612.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2871.png",
       "gender": "men",
       "home_team": "Saint Peter's Peacocks",
       "away_team": "Kean Cougars",
@@ -2182,6 +2344,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png",
+      "away_logo": "https://a.espncdn.com/guid/68fd63da-561c-af1d-34fc-60817163ce26/logos/default.png",
       "gender": "men",
       "home_team": "UTSA Roadrunners",
       "away_team": "Huston Tillotson Rams",
@@ -2209,6 +2373,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/231.png",
       "gender": "women",
       "home_team": "Wake Forest Demon Deacons",
       "away_team": "Furman Paladins",
@@ -2237,6 +2403,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/57.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/50.png",
       "gender": "women",
       "home_team": "Florida Gators",
       "away_team": "Florida A&M Rattlers",
@@ -2265,6 +2433,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/350.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2241.png",
       "gender": "women",
       "home_team": "UNC Wilmington Seahawks",
       "away_team": "Gardner-Webb Runnin' Bulldogs",
@@ -2293,6 +2463,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2511.png",
       "gender": "women",
       "home_team": "North Carolina Central Eagles",
       "away_team": "Queens University Royals",
@@ -2321,6 +2493,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
       "gender": "women",
       "home_team": "Virginia Cavaliers",
       "away_team": "Stony Brook Seawolves",
@@ -2349,6 +2523,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2026.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "App State Mountaineers",
       "away_team": "Carolina University Bruins",
@@ -2376,6 +2552,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2166.png",
       "gender": "women",
       "home_team": "Ohio Bobcats",
       "away_team": "Davidson Wildcats",
@@ -2404,6 +2582,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2441.png",
       "gender": "women",
       "home_team": "St. John's Red Storm",
       "away_team": "New Haven Chargers",
@@ -2432,6 +2612,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/82.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2674.png",
       "gender": "women",
       "home_team": "UIC Flames",
       "away_team": "Valparaiso Beacons",
@@ -2459,6 +2641,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/245.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2504.png",
       "gender": "women",
       "home_team": "Texas A&M Aggies",
       "away_team": "Prairie View A&M Lady Panthers",
@@ -2487,6 +2671,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2473.png",
       "gender": "women",
       "home_team": "Toledo Rockets",
       "away_team": "Oakland Golden Grizzlies",
@@ -2514,7 +2700,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "18:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/193.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/48.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911061",
@@ -2525,6 +2713,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
+      "away_logo": "https://a.espncdn.com/guid/4b6caac6-cc63-fbc2-6cb2-cace9bbaf555/logos/default.png",
       "gender": "men",
       "home_team": "Bowling Green Falcons",
       "away_team": "Cornerstone CORNERSTNE",
@@ -2552,6 +2742,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/228.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2142.png",
       "gender": "men",
       "home_team": "Clemson Tigers",
       "away_team": "Colgate Raiders",
@@ -2580,6 +2772,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/242.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2640.png",
       "gender": "men",
       "home_team": "Rice Owls",
       "away_team": "Texas Southern Tigers",
@@ -2608,6 +2802,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2166.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2630.png",
       "gender": "men",
       "home_team": "Davidson Wildcats",
       "away_team": "UT Martin Skyhawks",
@@ -2636,6 +2832,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
+      "away_logo": "https://a.espncdn.com/guid/588ceb66-45f0-3bee-899a-c362ffb94db6/logos/default.png",
       "gender": "men",
       "home_team": "North Texas Mean Green",
       "away_team": "Southwest Mustangs",
@@ -2663,6 +2861,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2623.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2046.png",
       "gender": "women",
       "home_team": "Missouri State Lady Bears",
       "away_team": "Austin Peay Governors",
@@ -2691,6 +2891,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2057.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/71.png",
       "gender": "women",
       "home_team": "Belmont Bruins",
       "away_team": "Bradley Braves",
@@ -2718,6 +2920,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2565.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "SIU Edwardsville Cougars",
       "away_team": "St. Francis (IL) Fighting Saints",
@@ -2745,6 +2949,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/38.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/155.png",
       "gender": "men",
       "home_team": "Colorado Buffaloes",
       "away_team": "North Dakota Fighting Hawks",
@@ -2773,6 +2979,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2239.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Cal State Fullerton Titans",
       "away_team": "Grace (CA) Talons",
@@ -2800,6 +3008,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2348.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
       "gender": "men",
       "home_team": "Louisiana Tech Bulldogs",
       "away_team": "Jackson State Tigers",
@@ -2828,6 +3038,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png",
       "gender": "men",
       "home_team": "James Madison Dukes",
       "away_team": "Coppin State Eagles",
@@ -2856,6 +3068,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/147.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Montana State Bobcats",
       "away_team": "Northwest University Eagles",
@@ -2883,6 +3097,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2197.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Eastern Illinois Panthers",
       "away_team": "East West Phantoms",
@@ -2910,6 +3126,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
       "gender": "women",
       "home_team": "California Golden Bears",
       "away_team": "Southern Utah Thunderbirds",
@@ -2938,6 +3156,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/140.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2815.png",
       "gender": "women",
       "home_team": "Kansas City Roos",
       "away_team": "Lindenwood Lions",
@@ -2966,6 +3186,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2172.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
       "gender": "women",
       "home_team": "Denver Pioneers",
       "away_team": "Wyoming Cowgirls",
@@ -2994,6 +3216,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2458.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/249.png",
       "gender": "women",
       "home_team": "Northern Colorado Bears",
       "away_team": "North Texas Mean Green",
@@ -3022,6 +3246,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2066.png",
       "gender": "men",
       "home_team": "Syracuse Orange",
       "away_team": "Binghamton Bearcats",
@@ -3050,6 +3276,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/154.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2506.png",
       "gender": "men",
       "home_team": "Wake Forest Demon Deacons",
       "away_team": "Presbyterian Blue Hose",
@@ -3078,6 +3306,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/225.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2619.png",
       "gender": "men",
       "home_team": "Brown Bears",
       "away_team": "Stony Brook Seawolves",
@@ -3106,6 +3336,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/194.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
       "gender": "men",
       "home_team": "Ohio State Buckeyes",
       "away_team": "Mississippi Valley State Delta Devils",
@@ -3134,6 +3366,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/301.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2934.png",
       "gender": "men",
       "home_team": "San Diego Toreros",
       "away_team": "Cal State Bakersfield Roadrunners",
@@ -3162,6 +3396,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
       "gender": "men",
       "home_team": "South Carolina Gamecocks",
       "away_team": "North Carolina Central Eagles",
@@ -3190,6 +3426,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2379.png",
       "gender": "men",
       "home_team": "Liberty Flames",
       "away_team": "Maryland Eastern Shore Hawks",
@@ -3218,6 +3456,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/26.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/27.png",
       "gender": "men",
       "home_team": "UCLA Bruins",
       "away_team": "UC Riverside Highlanders",
@@ -3246,6 +3486,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2572.png",
       "gender": "men",
       "home_team": "Ole Miss Rebels",
       "away_team": "Southern Miss Golden Eagles",
@@ -3274,6 +3516,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2608.png",
       "gender": "women",
       "home_team": "Boise State Broncos",
       "away_team": "Saint Mary's Gaels",
@@ -3302,6 +3546,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
       "gender": "women",
       "home_team": "Fresno State Bulldogs",
       "away_team": "Hawai'i Rainbow Wahine",
@@ -3329,7 +3575,9 @@
       "date_utc": "2026-12-22",
       "time_utc": "22:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2649.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401917587",
@@ -3340,6 +3588,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/299.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2501.png",
       "gender": "men",
       "home_team": "Long Beach State Beach",
       "away_team": "Portland Pilots",
@@ -3368,6 +3618,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/279.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/357.png",
       "gender": "women",
       "home_team": "Pacific Tigers",
       "away_team": "Texas A&M-Corpus Christi Islanders",
@@ -3396,6 +3648,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2440.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
       "gender": "women",
       "home_team": "Nevada Wolf Pack",
       "away_team": "Loyola Marymount Lions",
@@ -3424,6 +3678,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/52.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2065.png",
       "gender": "men",
       "home_team": "Florida State Seminoles",
       "away_team": "Bethune-Cookman Wildcats",
@@ -3452,6 +3708,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2305.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/282.png",
       "gender": "men",
       "home_team": "Kansas Jayhawks",
       "away_team": "Indiana State Sycamores",
@@ -3480,6 +3738,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/227.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2084.png",
       "gender": "men",
       "home_team": "Rhode Island Rams",
       "away_team": "Buffalo Bulls",
@@ -3508,6 +3768,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2747.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2717.png",
       "gender": "men",
       "home_team": "Wofford Terriers",
       "away_team": "Western Carolina Catamounts",
@@ -3535,6 +3797,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/219.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/44.png",
       "gender": "men",
       "home_team": "Pennsylvania Quakers",
       "away_team": "American University Eagles",
@@ -3563,6 +3827,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2351.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png",
       "gender": "men",
       "home_team": "Loyola Marymount Lions",
       "away_team": "Wyoming Cowboys",
@@ -3591,6 +3857,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/25.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/111.png",
       "gender": "men",
       "home_team": "California Golden Bears",
       "away_team": "Northeastern Huskies",
@@ -3619,6 +3887,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/112358.png",
       "gender": "men",
       "home_team": "San Diego State Aztecs",
       "away_team": "Long Island University Sharks",
@@ -3647,6 +3917,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2429.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2448.png",
       "gender": "men",
       "home_team": "Charlotte 49ers",
       "away_team": "North Carolina A&T Aggies",
@@ -3675,6 +3947,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png",
       "gender": "men",
       "home_team": "LSU Tigers",
       "away_team": "Louisiana Ragin' Cajuns",
@@ -3703,6 +3977,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/127.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2473.png",
       "gender": "men",
       "home_team": "Michigan State Spartans",
       "away_team": "Oakland Golden Grizzlies",
@@ -3731,6 +4007,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2182.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
       "gender": "men",
       "home_team": "Drexel Dragons",
       "away_team": "Norfolk State Spartans",
@@ -3759,6 +4037,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/88.png",
       "gender": "women",
       "home_team": "Arkansas State Red Wolves",
       "away_team": "Southern Indiana Screaming Eagles",
@@ -3787,6 +4067,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/156.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2086.png",
       "gender": "women",
       "home_team": "Creighton Bluejays",
       "away_team": "Butler Bulldogs",
@@ -3814,6 +4096,8 @@
       "time_utc": "23:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2507.png",
       "gender": "men",
       "home_team": "Villanova Wildcats",
       "away_team": "Providence Friars",
@@ -3841,6 +4125,8 @@
       "time_utc": null,
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "time_basis": "card_start",
       "source_attribution": "Data from Boxerbook",
       "source_url": "https://boxerbook.com/events/21250/2026-12-23"
@@ -3854,6 +4140,8 @@
       "time_utc": null,
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "time_basis": "card_start",
       "source_attribution": "Data from Boxerbook",
       "source_url": "https://boxerbook.com/events/23469/2026-12-23-bangkok"
@@ -3867,6 +4155,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/103.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png",
       "gender": "men",
       "home_team": "Boston College Eagles",
       "away_team": "Stonehill Skyhawks",
@@ -3895,6 +4185,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/8.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
       "gender": "men",
       "home_team": "Arkansas Razorbacks",
       "away_team": "Central Michigan Chippewas",
@@ -3923,6 +4215,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/193.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2750.png",
       "gender": "men",
       "home_team": "Miami (OH) RedHawks",
       "away_team": "Wright State Raiders",
@@ -3951,6 +4245,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2193.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/231.png",
       "gender": "men",
       "home_team": "East Tennessee State Buccaneers",
       "away_team": "Furman Paladins",
@@ -3978,6 +4274,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/236.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2535.png",
       "gender": "men",
       "home_team": "Chattanooga Mocs",
       "away_team": "Samford Bulldogs",
@@ -4005,6 +4303,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/84.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
       "gender": "men",
       "home_team": "Indiana Hoosiers",
       "away_team": "Fairleigh Dickinson Knights",
@@ -4033,6 +4333,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/213.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2603.png",
       "gender": "men",
       "home_team": "Penn State Nittany Lions",
       "away_team": "Saint Joseph's Hawks",
@@ -4061,6 +4363,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/232.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/58.png",
       "gender": "men",
       "home_team": "Charleston Cougars",
       "away_team": "South Florida Bulls",
@@ -4089,6 +4393,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2244.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2803.png",
       "gender": "men",
       "home_team": "George Mason Patriots",
       "away_team": "Bryant Bulldogs",
@@ -4117,6 +4423,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2670.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2415.png",
       "gender": "men",
       "home_team": "VCU Rams",
       "away_team": "Morgan State Bears",
@@ -4145,6 +4453,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/59.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2344.png",
       "gender": "men",
       "home_team": "Georgia Tech Yellow Jackets",
       "away_team": "Longwood Lancers",
@@ -4173,6 +4483,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2515.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2210.png",
       "gender": "men",
       "home_team": "Radford Highlanders",
       "away_team": "Elon Phoenix",
@@ -4201,6 +4513,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2132.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2368.png",
       "gender": "men",
       "home_team": "Cincinnati Bearcats",
       "away_team": "Marist Red Foxes",
@@ -4229,6 +4543,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2181.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/79.png",
       "gender": "men",
       "home_team": "Drake Bulldogs",
       "away_team": "Southern Illinois Salukis",
@@ -4256,6 +4572,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/163.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/218.png",
       "gender": "men",
       "home_team": "Princeton Tigers",
       "away_team": "Temple Owls",
@@ -4284,6 +4602,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2540.png",
       "gender": "men",
       "home_team": "Fresno State Bulldogs",
       "away_team": "UC Santa Barbara Gauchos",
@@ -4311,7 +4631,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
     },
     {
       "id": "nhl:2026020590",
@@ -4321,7 +4643,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg"
     },
     {
       "id": "nhl:2026020591",
@@ -4331,7 +4655,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
     },
     {
       "id": "nhl:2026020592",
@@ -4341,7 +4667,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg"
     },
     {
       "id": "nhl:2026020593",
@@ -4351,7 +4679,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg"
     },
     {
       "id": "nhl:2026020594",
@@ -4361,7 +4691,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg"
     },
     {
       "id": "nhl:2026020595",
@@ -4371,7 +4703,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401918734",
@@ -4382,6 +4716,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2739.png",
       "gender": "women",
       "home_team": "St. Thomas Tommies",
       "away_team": "Green Bay Phoenix",
@@ -4410,6 +4746,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2168.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2154.png",
       "gender": "women",
       "home_team": "Dayton Flyers",
       "away_team": "Coppin State Eagles",
@@ -4438,6 +4776,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2460.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/79.png",
       "gender": "women",
       "home_team": "Northern Iowa Panthers",
       "away_team": "Southern Illinois Salukis",
@@ -4465,6 +4805,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/23.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/28.png",
       "gender": "men",
       "home_team": "San José State Spartans",
       "away_team": "UC San Diego Tritons",
@@ -4493,6 +4835,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2635.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2382.png",
       "gender": "men",
       "home_team": "Tennessee Tech Golden Eagles",
       "away_team": "Mercer Bears",
@@ -4520,6 +4864,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/305.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2099.png",
       "gender": "men",
       "home_team": "DePaul Blue Demons",
       "away_team": "Canisius Golden Griffins",
@@ -4548,6 +4894,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2253.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2378.png",
       "gender": "men",
       "home_team": "Grand Canyon Lopes",
       "away_team": "UMBC Retrievers",
@@ -4576,6 +4924,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/235.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2031.png",
       "gender": "men",
       "home_team": "Memphis Tigers",
       "away_team": "Little Rock Trojans",
@@ -4604,6 +4954,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2628.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2277.png",
       "gender": "men",
       "home_team": "TCU Horned Frogs",
       "away_team": "Houston Christian Huskies",
@@ -4632,6 +4984,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/142.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2130.png",
       "gender": "men",
       "home_team": "Missouri Tigers",
       "away_team": "Chicago State Cougars",
@@ -4660,6 +5014,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
       "gender": "men",
       "home_team": "Stanford Cardinal",
       "away_team": "St. Thomas Tommies",
@@ -4688,6 +5044,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/275.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2870.png",
       "gender": "men",
       "home_team": "Wisconsin Badgers",
       "away_team": "Purdue Fort Wayne Mastodons",
@@ -4716,6 +5074,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/198.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Oral Roberts Golden Eagles",
       "away_team": "Central Baptist Mustangs",
@@ -4742,7 +5102,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
     },
     {
       "id": "nhl:2026020596",
@@ -4752,7 +5114,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg"
     },
     {
       "id": "nhl:2026020597",
@@ -4762,7 +5126,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg"
     },
     {
       "id": "nhl:2026020598",
@@ -4772,7 +5138,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg"
     },
     {
       "id": "wrestling:tv:2:2026-12-22",
@@ -4783,6 +5151,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "The CW (U.S.)",
@@ -4798,7 +5168,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "01:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/264.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401906813",
@@ -4809,6 +5181,8 @@
       "time_utc": "01:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/201.png",
       "gender": "men",
       "home_team": "SMU Mustangs",
       "away_team": "Oklahoma Sooners",
@@ -4837,6 +5211,8 @@
       "time_utc": "01:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2752.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/156.png",
       "gender": "men",
       "home_team": "Xavier Musketeers",
       "away_team": "Creighton Bluejays",
@@ -4864,6 +5240,8 @@
       "time_utc": "01:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2329.png",
       "gender": "men",
       "home_team": "Auburn Tigers",
       "away_team": "Lehigh Mountain Hawks",
@@ -4892,6 +5270,8 @@
       "time_utc": "01:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2032.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Arkansas State Red Wolves",
       "away_team": "Crowley's Ridge Pioneers",
@@ -4919,6 +5299,8 @@
       "time_utc": "02:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2608.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/108.png",
       "gender": "men",
       "home_team": "Saint Mary's Gaels",
       "away_team": "Harvard Crimson",
@@ -4947,6 +5329,8 @@
       "time_utc": "02:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/252.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2325.png",
       "gender": "men",
       "home_team": "BYU Cougars",
       "away_team": "La Salle Explorers",
@@ -4975,6 +5359,8 @@
       "time_utc": "02:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/254.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/253.png",
       "gender": "men",
       "home_team": "Utah Utes",
       "away_team": "Southern Utah Thunderbirds",
@@ -5003,6 +5389,8 @@
       "time_utc": "02:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2674.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/339.png",
       "gender": "men",
       "home_team": "Valparaiso Beacons",
       "away_team": "Evansville Purple Aces",
@@ -5029,7 +5417,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "02:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
     },
     {
       "id": "nhl:2026020599",
@@ -5039,7 +5429,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "02:40:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/SEA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911529",
@@ -5050,6 +5442,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2547.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/302.png",
       "gender": "men",
       "home_team": "Seattle U Redhawks",
       "away_team": "UC Davis Aggies",
@@ -5078,6 +5472,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/16.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/279.png",
       "gender": "men",
       "home_team": "Sacramento State Hornets",
       "away_team": "Pacific Tigers",
@@ -5106,6 +5502,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/13.png",
       "gender": "men",
       "home_team": "UNLV Rebels",
       "away_team": "Cal Poly Mustangs",
@@ -5134,6 +5532,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2463.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2449.png",
       "gender": "men",
       "home_team": "Cal State Northridge Matadors",
       "away_team": "North Dakota State Bison",
@@ -5162,6 +5562,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/331.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/265.png",
       "gender": "men",
       "home_team": "Eastern Washington Eagles",
       "away_team": "Washington State Cougars",
@@ -5190,6 +5592,8 @@
       "time_utc": "03:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/30.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2711.png",
       "gender": "men",
       "home_team": "USC Trojans",
       "away_team": "Western Michigan Broncos",
@@ -5217,7 +5621,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "03:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401925666",
@@ -5228,6 +5634,8 @@
       "time_utc": "04:59:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/62.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2011.png",
       "gender": "men",
       "home_team": "Hawai'i Rainbow Warriors",
       "away_team": "Alabama State Hornets",
@@ -5256,6 +5664,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2272.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
       "gender": "women",
       "home_team": "High Point Panthers",
       "away_team": "Norfolk State Spartans",
@@ -5284,6 +5694,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/46.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2507.png",
       "gender": "women",
       "home_team": "Georgetown Hoyas",
       "away_team": "Providence Friars",
@@ -5311,6 +5723,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2752.png",
       "gender": "women",
       "home_team": "Seton Hall Pirates",
       "away_team": "Xavier Musketeers",
@@ -5338,6 +5752,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2681.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2885.png",
       "gender": "men",
       "home_team": "Wagner Seahawks",
       "away_team": "NJIT Highlanders",
@@ -5366,6 +5782,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2350.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/36.png",
       "gender": "women",
       "home_team": "Loyola Chicago Ramblers",
       "away_team": "Colorado State Rams",
@@ -5394,6 +5812,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2567.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2916.png",
       "gender": "women",
       "home_team": "SMU Mustangs",
       "away_team": "Incarnate Word Cardinals",
@@ -5422,6 +5842,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/222.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
       "gender": "women",
       "home_team": "Villanova Wildcats",
       "away_team": "UConn Huskies",
@@ -5448,7 +5870,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/55.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/309.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401928827",
@@ -5459,6 +5883,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2523.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/195.png",
       "gender": "men",
       "home_team": "Robert Morris Colonials",
       "away_team": "Ohio Bobcats",
@@ -5487,6 +5913,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/41.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/46.png",
       "gender": "men",
       "home_team": "UConn Huskies",
       "away_team": "Georgetown Hoyas",
@@ -5514,6 +5942,8 @@
       "time_utc": "20:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/68.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
       "gender": "men",
       "home_team": "Boise State Broncos",
       "away_team": "New Mexico Lobos",
@@ -5541,7 +5971,9 @@
       "date_utc": "2026-12-23",
       "time_utc": "22:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2005.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2636.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401917589",
@@ -5552,6 +5984,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2541.png",
       "gender": "men",
       "home_team": "Oregon State Beavers",
       "away_team": "Santa Clara Broncos",
@@ -5580,6 +6014,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2086.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/269.png",
       "gender": "men",
       "home_team": "Butler Bulldogs",
       "away_team": "Marquette Golden Eagles",
@@ -5607,6 +6043,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2168.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2545.png",
       "gender": "men",
       "home_team": "Dayton Flyers",
       "away_team": "SE Louisiana Lions",
@@ -5635,6 +6073,8 @@
       "time_utc": "00:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2706.png",
       "gender": "men",
       "home_team": "Marshall Thundering Herd",
       "away_team": "WVU Tech Golden Bears",
@@ -5661,7 +6101,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
     },
     {
       "id": "espn:nba:401910173",
@@ -5671,7 +6113,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
     },
     {
       "id": "espn:nba:401910174",
@@ -5681,7 +6125,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png"
     },
     {
       "id": "espn:college:football:college-football:401915245",
@@ -5691,7 +6137,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/204.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png"
     },
     {
       "id": "espn:nba:401910175",
@@ -5701,7 +6149,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
     },
     {
       "id": "espn:nba:401910176",
@@ -5711,7 +6161,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
     },
     {
       "id": "espn:nba:401910177",
@@ -5721,7 +6173,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png"
     },
     {
       "id": "espn:nba:401910178",
@@ -5731,7 +6185,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
     },
     {
       "id": "espn:nba:401910179",
@@ -5741,7 +6197,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png"
     },
     {
       "id": "wrestling:tv:3:2026-12-23",
@@ -5752,6 +6210,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "TBS / HBO Max (U.S.)",
@@ -5768,6 +6228,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2550.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2599.png",
       "gender": "men",
       "home_team": "Seton Hall Pirates",
       "away_team": "St. John's Red Storm",
@@ -5795,6 +6257,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/9.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/70.png",
       "gender": "men",
       "home_team": "Arizona State Sun Devils",
       "away_team": "Idaho Vandals",
@@ -5822,7 +6286,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
     },
     {
       "id": "espn:nba:401910181",
@@ -5832,7 +6298,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
     },
     {
       "id": "espn:nba:401910182",
@@ -5842,7 +6310,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
     },
     {
       "id": "wrestling:event:145",
@@ -5853,6 +6323,8 @@
       "time_utc": "01:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "utc_from_official_organizer",
       "organizer_local_date": "2026-12-23",
@@ -5874,7 +6346,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "02:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/167.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2335.png"
     },
     {
       "id": "espn:nba:401910183",
@@ -5884,7 +6358,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "02:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
     },
     {
       "id": "espn:nba:401910184",
@@ -5894,7 +6370,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "03:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
     },
     {
       "id": "espn:nba:401910185",
@@ -5904,7 +6382,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "03:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png"
     },
     {
       "id": "espn:nba:401910186",
@@ -5914,7 +6394,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "03:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png"
     },
     {
       "id": "boxerbook:12895",
@@ -5925,6 +6407,8 @@
       "time_utc": "15:15:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "time_basis": "card_start",
       "source_attribution": "Data from Boxerbook",
       "source_url": "https://boxerbook.com/events/12895/2026-12-24-dubai"
@@ -5937,7 +6421,9 @@
       "date_utc": "2026-12-24",
       "time_utc": "19:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2655.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2751.png"
     },
     {
       "id": "espn:college:football:college-football:401874416",
@@ -5947,7 +6433,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2439.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/21.png"
     },
     {
       "id": "tvmaze:roh:3844053",
@@ -5958,6 +6446,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "source_group": "ROH TV",
       "schedule_basis": "broadcast_listing",
       "time_basis": "listed_broadcast",
@@ -5975,7 +6465,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "01:15:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/phi.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/hou.png"
     },
     {
       "id": "wrestling:tv:6:2026-12-24",
@@ -5986,6 +6478,8 @@
       "time_utc": "02:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "AMC / AMC+ (U.S.)",
@@ -6001,7 +6495,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "17:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
     },
     {
       "id": "nfl:2026_16_GB_CHI",
@@ -6011,7 +6507,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/chi.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/gb.png"
     },
     {
       "id": "espn:nba:401909098",
@@ -6021,7 +6519,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "19:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bos.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png"
     },
     {
       "id": "nfl:2026_16_BUF_DEN",
@@ -6031,7 +6531,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "21:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/den.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/buf.png"
     },
     {
       "id": "espn:nba:401909099",
@@ -6041,7 +6543,9 @@
       "date_utc": "2026-12-25",
       "time_utc": "22:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
     },
     {
       "id": "espn:nba:401909100",
@@ -6051,7 +6555,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
     },
     {
       "id": "wrestling:tv:4:2026-12-25",
@@ -6062,6 +6568,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "USA Network (U.S.)",
@@ -6077,7 +6585,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "01:15:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png"
     },
     {
       "id": "espn:nba:401909101",
@@ -6087,7 +6597,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "03:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png"
     },
     {
       "id": "efl-championship:27c643334d74bfd7257b",
@@ -6097,7 +6609,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:a23529d4d2d8a75d5394",
@@ -6107,7 +6621,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:29bf2e5cf86691e4f813",
@@ -6117,7 +6633,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:1eb202af5105939367f9",
@@ -6127,7 +6645,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:22901021f11f79f3e9e9",
@@ -6137,7 +6657,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:3e3021293ea17f0d5dff",
@@ -6147,7 +6669,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:49ffbdc7b1b5be0dfc1a",
@@ -6157,7 +6681,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:61970e9993e3845e9fe4",
@@ -6167,7 +6693,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:76840b68b7c06158063b",
@@ -6177,7 +6705,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:9356cd0fcbba6bb4b0e6",
@@ -6187,7 +6717,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:99bab17074738d86a892",
@@ -6197,7 +6729,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:f9bfcfcb356cd6e89ee8",
@@ -6207,7 +6741,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "efl-championship:fdd2870f09c7e3c75bf7",
@@ -6217,7 +6753,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:1a0888108f3bab692192",
@@ -6227,7 +6765,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:3f70303b7fc1c6d16b81",
@@ -6237,7 +6777,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:9c5369e5e866b531d58c",
@@ -6247,7 +6789,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:b1b676a8631f7ac1e788",
@@ -6257,7 +6801,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "espn:college:football:college-football:401874417",
@@ -6267,7 +6813,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "17:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png"
     },
     {
       "id": "pl:bd02d79f20376935642a",
@@ -6277,7 +6825,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "17:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "espn:nba:401910187",
@@ -6287,7 +6837,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
     },
     {
       "id": "espn:college:football:college-football:401874418",
@@ -6297,7 +6849,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png"
     },
     {
       "id": "pl:54a5ec4ce130c818d491",
@@ -6307,7 +6861,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "20:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "espn:college:football:college-football:401874419",
@@ -6317,7 +6873,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "20:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png"
     },
     {
       "id": "espn:nba:401910188",
@@ -6327,7 +6885,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "20:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
     },
     {
       "id": "nfl:2026_16_CIN_IND",
@@ -6337,7 +6897,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "21:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png"
     },
     {
       "id": "espn:nba:401910189",
@@ -6347,7 +6909,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "22:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
     },
     {
       "id": "espn:college:football:college-football:401874420",
@@ -6357,7 +6921,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "22:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png"
     },
     {
       "id": "espn:nba:401910190",
@@ -6367,7 +6933,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png"
     },
     {
       "id": "nhl:2026020601",
@@ -6377,7 +6945,9 @@
       "date_utc": "2026-12-26",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg"
     },
     {
       "id": "boxerbook:23879",
@@ -6388,6 +6958,8 @@
       "time_utc": null,
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "time_basis": "card_start",
       "source_attribution": "Data from Boxerbook",
       "source_url": "https://boxerbook.com/events/23879/2026-12-27-lusaka"
@@ -6400,7 +6972,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
     },
     {
       "id": "nhl:2026020602",
@@ -6410,7 +6984,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg"
     },
     {
       "id": "nhl:2026020603",
@@ -6420,7 +6996,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg"
     },
     {
       "id": "nhl:2026020604",
@@ -6430,7 +7008,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg"
     },
     {
       "id": "nhl:2026020606",
@@ -6440,7 +7020,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg"
     },
     {
       "id": "nhl:2026020607",
@@ -6450,7 +7032,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg"
     },
     {
       "id": "nhl:2026020608",
@@ -6460,7 +7044,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg"
     },
     {
       "id": "espn:college:football:college-football:401874422",
@@ -6470,7 +7056,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "00:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png"
     },
     {
       "id": "wrestling:event:133",
@@ -6481,6 +7069,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "utc_from_local_event_time",
       "organizer_local_date": "2026-12-26",
@@ -6504,6 +7094,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "utc_from_local_event_time",
       "organizer_local_date": "2026-12-26",
@@ -6527,6 +7119,8 @@
       "time_utc": "01:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "recurring_tv_slot",
       "confirmed": false,
       "network": "TNT / HBO Max (U.S.)",
@@ -6542,7 +7136,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
     },
     {
       "id": "espn:nba:401910193",
@@ -6552,7 +7148,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
     },
     {
       "id": "nfl:2026_16_WAS_MIN",
@@ -6562,7 +7160,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
     },
     {
       "id": "nhl:2026020605",
@@ -6572,7 +7172,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg"
     },
     {
       "id": "nhl:2026020609",
@@ -6582,7 +7184,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "03:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg"
     },
     {
       "id": "nhl:2026020610",
@@ -6592,7 +7196,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "03:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg"
     },
     {
       "id": "nhl:2026020611",
@@ -6602,7 +7208,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "03:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
     },
     {
       "id": "espn:nba:401910194",
@@ -6612,7 +7220,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "03:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
     },
     {
       "id": "pl:8999cd73c6d8f124eb2a",
@@ -6622,7 +7232,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "14:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "pl:b12119afe86b2ec1575a",
@@ -6632,7 +7244,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "16:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "nfl:2026_16_ARI_NO",
@@ -6642,7 +7256,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/no.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ari.png"
     },
     {
       "id": "nfl:2026_16_CAR_PIT",
@@ -6652,7 +7268,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/pit.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500-dark/car.png"
     },
     {
       "id": "nfl:2026_16_CLE_BAL",
@@ -6662,7 +7280,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/bal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cle.png"
     },
     {
       "id": "nfl:2026_16_LAC_MIA",
@@ -6672,7 +7292,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/mia.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lac.png"
     },
     {
       "id": "nfl:2026_16_NE_NYJ",
@@ -6682,7 +7304,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/nyj.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ne.png"
     },
     {
       "id": "nfl:2026_16_TB_ATL",
@@ -6692,7 +7316,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "18:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/atl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/tb.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401925784",
@@ -6703,6 +7329,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2184.png",
+      "away_logo": "https://a.espncdn.com/guid/ad886e65-a9d3-39df-8582-59e796abdf30/logos/default.png",
       "gender": "men",
       "home_team": "Duquesne Dukes",
       "away_team": "Cleary University Cougars",
@@ -6729,7 +7357,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911260",
@@ -6740,6 +7370,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/139.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2880.png",
       "gender": "men",
       "home_team": "Saint Louis Billikens",
       "away_team": "Missouri Baptist Spartans",
@@ -6766,7 +7398,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "20:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401912976",
@@ -6777,6 +7411,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/99.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2016.png",
       "gender": "women",
       "home_team": "LSU Tigers",
       "away_team": "Alcorn State Lady Braves",
@@ -6805,6 +7441,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/145.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2400.png",
       "gender": "women",
       "home_team": "Ole Miss Rebels",
       "away_team": "Mississippi Valley State Devilettes",
@@ -6833,6 +7471,8 @@
       "time_utc": "20:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2534.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Sam Houston Bearkats",
       "away_team": "Our Lady of the Lake Saints",
@@ -6859,7 +7499,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "20:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/hou.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401920083",
@@ -6870,6 +7512,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2244.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "George Mason Patriots",
       "away_team": "McDaniel Green Terror",
@@ -6896,7 +7540,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "21:05:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lv.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ten.png"
     },
     {
       "id": "nfl:2026_16_SF_KC",
@@ -6906,7 +7552,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "21:25:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/kc.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sf.png"
     },
     {
       "id": "nhl:2026020614",
@@ -6916,7 +7564,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "22:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/STL_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NYR_light.svg"
     },
     {
       "id": "espn:nba:401910196",
@@ -6926,7 +7576,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cle.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png"
     },
     {
       "id": "espn:nba:401910197",
@@ -6936,7 +7588,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mia.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png"
     },
     {
       "id": "espn:nba:401910198",
@@ -6946,7 +7600,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ny.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png"
     },
     {
       "id": "espn:nba:401910199",
@@ -6956,7 +7612,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mil.png"
     },
     {
       "id": "espn:nba:401910200",
@@ -6966,7 +7624,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png"
     },
     {
       "id": "nhl:2026020613",
@@ -6976,7 +7636,9 @@
       "date_utc": "2026-12-27",
       "time_utc": "23:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/EDM_light.svg"
     },
     {
       "id": "wrestling:event:157",
@@ -6987,6 +7649,8 @@
       "time_utc": null,
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "organizer_local_date",
       "organizer_local_date": "2026-12-28",
@@ -7006,7 +7670,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png"
     },
     {
       "id": "espn:nba:401910202",
@@ -7016,7 +7682,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png"
     },
     {
       "id": "nhl:2026020615",
@@ -7026,7 +7694,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/DAL_light.svg"
     },
     {
       "id": "nhl:2026020616",
@@ -7036,7 +7706,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
     },
     {
       "id": "nhl:2026020617",
@@ -7046,7 +7718,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "00:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/OTT_light.svg"
     },
     {
       "id": "wrestling:event:135",
@@ -7057,6 +7731,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "utc_from_local_event_time",
       "organizer_local_date": "2026-12-27",
@@ -7080,6 +7756,8 @@
       "time_utc": "00:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
       "schedule_basis": "organizer_listing",
       "date_basis": "utc_from_local_event_time",
       "organizer_local_date": "2026-12-27",
@@ -7102,7 +7780,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png"
     },
     {
       "id": "nhl:2026020618",
@@ -7112,7 +7792,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "01:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/COL_light.svg"
     },
     {
       "id": "nfl:2026_16_JAX_DAL",
@@ -7122,7 +7804,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "01:20:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/dal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/jax.png"
     },
     {
       "id": "espn:nba:401910204",
@@ -7132,7 +7816,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "01:30:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png"
     },
     {
       "id": "espn:nba:401910205",
@@ -7142,7 +7828,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "02:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phi.png"
     },
     {
       "id": "espn:nba:401910206",
@@ -7152,7 +7840,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "02:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lal.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401919767",
@@ -7163,6 +7853,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/161.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Fairleigh Dickinson Knights",
       "away_team": "Manhattanville Valiants",
@@ -7190,6 +7882,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2182.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Drexel Dragons",
       "away_team": "Cairn Highlanders",
@@ -7217,6 +7911,8 @@
       "time_utc": "17:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2698.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "West Georgia Wolves",
       "away_team": "Auburn Montgomery Senators",
@@ -7244,6 +7940,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2226.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Florida Atlantic Owls",
       "away_team": "St. Thomas (FL) Bobcats",
@@ -7271,6 +7969,8 @@
       "time_utc": "18:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/189.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/278.png",
       "gender": "women",
       "home_team": "Bowling Green Falcons",
       "away_team": "Fresno State Bulldogs",
@@ -7298,7 +7998,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/259.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/349.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911269",
@@ -7309,6 +8011,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/179.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "St. Bonaventure Bonnies",
       "away_team": "Roberts Wesleyan Redhawks",
@@ -7336,6 +8040,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/294.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Jacksonville Dolphins",
       "away_team": "Fort Lauderdale Eagles",
@@ -7363,6 +8069,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/53.png",
       "gender": "men",
       "home_team": "Florida Gulf Coast Eagles",
       "away_team": "Florida Tech Panthers",
@@ -7390,6 +8098,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2908.png",
+      "away_logo": "https://a.espncdn.com/guid/8f1a710b-059e-e163-011f-4accd52cd3dc/logos/default.png",
       "gender": "men",
       "home_team": "South Carolina Upstate Spartans",
       "away_team": "Virginia Lynchburg Dragons",
@@ -7417,6 +8127,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2428.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "North Carolina Central Eagles",
       "away_team": "Truett McConnell Bears",
@@ -7443,7 +8155,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "19:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401916023",
@@ -7454,6 +8168,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/259.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/232.png",
       "gender": "women",
       "home_team": "Virginia Tech Hokies",
       "away_team": "Charleston Cougars",
@@ -7482,6 +8198,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2000.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Abilene Christian Wildcats",
       "away_team": "Nelson (TX) Lions",
@@ -7509,6 +8227,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2900.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "St. Thomas Tommies",
       "away_team": "Wisconsin Superior Yellowjackets",
@@ -7536,6 +8256,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/85.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "IU Indianapolis Jaguars",
       "away_team": "Grace (IN) Lancers",
@@ -7563,6 +8285,8 @@
       "time_utc": "19:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2415.png",
       "gender": "women",
       "home_team": "Old Dominion Monarchs",
       "away_team": "Morgan State Lady Bears",
@@ -7591,6 +8315,8 @@
       "time_utc": "19:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2182.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2885.png",
       "gender": "women",
       "home_team": "Drexel Dragons",
       "away_team": "NJIT Highlanders",
@@ -7619,6 +8345,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2737.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Winthrop Eagles",
       "away_team": "Morris Hornets",
@@ -7646,6 +8374,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2582.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Southern Jaguars",
       "away_team": "Southern New Orleans Knights",
@@ -7673,6 +8403,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2755.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Grambling Tigers",
       "away_team": "College of Biblical Studies Ambassadors",
@@ -7700,6 +8432,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/61.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/290.png",
       "gender": "women",
       "home_team": "Georgia Lady Bulldogs",
       "away_team": "Georgia Southern Eagles",
@@ -7728,6 +8462,8 @@
       "time_utc": "20:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/96.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2309.png",
       "gender": "women",
       "home_team": "Kentucky Wildcats",
       "away_team": "Kent State Golden Flashes",
@@ -7756,6 +8492,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/160.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/284.png",
       "gender": "women",
       "home_team": "New Hampshire Wildcats",
       "away_team": "Stonehill Skyhawks",
@@ -7784,6 +8522,8 @@
       "time_utc": "21:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/344.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2296.png",
       "gender": "women",
       "home_team": "Mississippi State Bulldogs",
       "away_team": "Jackson State Lady Tigers",
@@ -7811,7 +8551,9 @@
       "date_utc": "2026-12-28",
       "time_utc": "22:00:00",
       "status": "NS",
-      "thumb": null
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/12.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png"
     },
     {
       "id": "espn:college:basketball:mens-college-basketball:401911388",
@@ -7822,6 +8564,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/295.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2127.png",
       "gender": "men",
       "home_team": "Old Dominion Monarchs",
       "away_team": "Charleston Southern Buccaneers",
@@ -7850,6 +8594,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2501.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Portland Pilots",
       "away_team": "Evergreen State Geoducks",
@@ -7877,6 +8623,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2344.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "Longwood Lancers",
       "away_team": "Lynchburg Hornets",
@@ -7904,6 +8652,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/350.png",
+      "away_logo": null,
       "gender": "men",
       "home_team": "UNC Wilmington Seahawks",
       "away_team": "Columbia (SC) Fighting Koalas",
@@ -7931,6 +8681,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/24.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/13.png",
       "gender": "women",
       "home_team": "Stanford Cardinal",
       "away_team": "Cal Poly Mustangs",
@@ -7959,6 +8711,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/526.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Florida Gulf Coast Eagles",
       "away_team": "New College Mighty Banyans",
@@ -7986,6 +8740,8 @@
       "time_utc": "22:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2405.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Monmouth Hawks",
       "away_team": "Cheyney (PA) Wolves",
@@ -8013,6 +8769,8 @@
       "time_utc": "22:30:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/159.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/261.png",
       "gender": "women",
       "home_team": "Dartmouth Big Green",
       "away_team": "Vermont Catamounts",
@@ -8041,6 +8799,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/119.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/118.png",
       "gender": "men",
       "home_team": "Towson Tigers",
       "away_team": "Johns Hopkins Blue Jays",
@@ -8068,6 +8828,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2579.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2241.png",
       "gender": "women",
       "home_team": "South Carolina Gamecocks",
       "away_team": "Gardner-Webb Runnin' Bulldogs",
@@ -8096,6 +8858,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2450.png",
       "gender": "women",
       "home_team": "Virginia Cavaliers",
       "away_team": "Norfolk State Spartans",
@@ -8124,6 +8888,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/150.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/183.png",
       "gender": "women",
       "home_team": "Duke Blue Devils",
       "away_team": "Syracuse Orange",
@@ -8151,6 +8917,8 @@
       "time_utc": "23:00:00",
       "status": "NS",
       "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/294.png",
+      "away_logo": null,
       "gender": "women",
       "home_team": "Jacksonville Dolphins",
       "away_team": "Fort Lauderdale Eagles",
