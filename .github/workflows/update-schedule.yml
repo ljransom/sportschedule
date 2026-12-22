@@ -2,7 +2,7 @@ name: Update Sports Schedule
 
 on:
   schedule:
-    - cron: '10 10 * * *'
+    - cron: '10 6 * * *'
       timezone: 'Europe/London'
   workflow_dispatch:
 
