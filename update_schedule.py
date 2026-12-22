@@ -154,6 +154,49 @@ def window_days(start, end):
     return [start + timedelta(days=i) for i in range((end - start).days + 1)]
 
 
+def football_name_key(name):
+    """Normalize club names for matching OpenFootball with ESPN."""
+    name = re.sub(r"\b(?:fc|afc)\b", " ", (name or "").casefold())
+    name = name.replace("&", "and")
+    key = re.sub(r"[^a-z0-9]", "", name)
+    aliases = {
+        "manutd": "manchesterunited", "manunited": "manchesterunited",
+        "mancity": "manchestercity", "spurs": "tottenhamhotspur",
+        "nottmforest": "nottinghamforest", "wolves": "wolverhamptonwanderers",
+        "qpr": "queensparkrangers", "sheffieldutd": "sheffieldunited",
+    }
+    return aliases.get(key, key)
+
+
+@lru_cache(maxsize=2)
+def football_team_logos(division):
+    # Keep OpenFootball as the fixture source and use ESPN for club images.
+    try:
+        data = get_json(f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.{division}/teams")
+        teams = data["sports"][0]["leagues"][0]["teams"]
+        logos, ambiguous = {}, set()
+        for entry in teams:
+            team = entry.get("team") or {}
+            key = football_name_key(team.get("displayName"))
+            url = logo_url(team.get("logo"))
+            if not url:
+                for image in team.get("logos") or []:
+                    if isinstance(image, dict) and logo_url(image.get("href")):
+                        url = logo_url(image["href"])
+                        break
+            if not key or not url or key in ambiguous:
+                continue
+            if key in logos and logos[key] != url:
+                ambiguous.add(key)
+                logos.pop(key, None)
+            else:
+                logos[key] = url
+        return logos
+    except Exception:
+        METADATA_WARNINGS.add(f"ESPN football logos unavailable for eng.{division}")
+        return {}
+
+
 def english_league(start, end, *, league, division, id_prefix):
     # OpenFootball stores English fixtures in local time unless an offset is supplied.
     days = window_days(start - timedelta(days=1), end + timedelta(days=1))
@@ -176,6 +219,12 @@ def english_league(start, end, *, league, division, id_prefix):
             status = "FT" if score.get("ft") is not None else "NS"
             result.append(event(id_prefix + ":" + stable_id(season, home, away), "Football",
                                 league, f"{home} vs {away}", day, clock, status))
+            row = event(id_prefix + ":" + stable_id(season, home, away), "Football",
+                        league, f"{home} vs {away}", day, clock, status)
+            logos = football_team_logos(division)
+            row.update(home_logo=logos.get(football_name_key(home)),
+                       away_logo=logos.get(football_name_key(away)))
+            result.append(row)
     return result
 
 
