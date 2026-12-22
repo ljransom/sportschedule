@@ -217,8 +217,6 @@ def english_league(start, end, *, league, division, id_prefix):
             home, away = match["team1"], match["team2"]
             score = match.get("score") or {}
             status = "FT" if score.get("ft") is not None else "NS"
-            result.append(event(id_prefix + ":" + stable_id(season, home, away), "Football",
-                                league, f"{home} vs {away}", day, clock, status))
             row = event(id_prefix + ":" + stable_id(season, home, away), "Football",
                         league, f"{home} vs {away}", day, clock, status)
             logos = football_team_logos(division)
