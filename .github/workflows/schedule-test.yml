@@ -2,8 +2,8 @@ name: Schedule Test
 
 on:
   schedule:
-    - cron: '7,22,37,52 * * * *'
-  workflow_dispatch:
+    - cron: '*/15 * * * *'
+      timezone: 'Europe/London'
 
 permissions: {}
 
