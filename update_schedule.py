@@ -237,11 +237,56 @@ def football_team_logos(division):
         return {}
 
 
+@lru_cache(maxsize=4)
+def english_league_results(start, end, division):
+    """Fetch completed and live English league results from ESPN by match."""
+    results = {}
+    league = "Premier League" if division == 1 else "EFL Championship"
+    try:
+        months = sorted({day.strftime("%Y%m") for day in window_days(start, end)})
+        for month in months:
+            url = (f"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.{division}/scoreboard"
+                   f"?dates={month}&limit=1000")
+            data = get_json(url)
+            items = data.get("events")
+            if not isinstance(items, list) or len(items) >= 1000:
+                raise ValueError(f"Unexpected or possibly truncated ESPN {league} scoreboard")
+            for item in items:
+                if not item.get("date") or not item.get("id"):
+                    continue
+                instant = parse_instant(item["date"])
+                day = instant.date().isoformat()
+                if not in_window(day, start, end):
+                    continue
+                sides = {}
+                for competition in item.get("competitions") or []:
+                    for competitor in competition.get("competitors") or []:
+                        side = competitor.get("homeAway")
+                        team = competitor.get("team") or {}
+                        name = team.get("displayName") or team.get("name")
+                        if side in ("home", "away") and name:
+                            sides[side] = football_name_key(name)
+                if not sides.get("home") or not sides.get("away"):
+                    continue
+                row = event(f"espn:soccer:eng.{division}:{item['id']}", "Football",
+                            league, item.get("name") or "", day,
+                            instant.strftime("%H:%M:%S") if item.get("competitions", [{}])[0].get(
+                                "timeValid", True) else None,
+                            espn_status(item))
+                espn_final_scores(row, item)
+                results[(day, sides["home"], sides["away"])] = row
+        return results
+    except Exception:
+        METADATA_WARNINGS.add(f"ESPN football results unavailable for eng.{division}")
+        return {}
+
+
 def english_league(start, end, *, league, division, id_prefix):
     # OpenFootball stores English fixtures in local time unless an offset is supplied.
     days = window_days(start - timedelta(days=1), end + timedelta(days=1))
     seasons = sorted({d.year if d.month >= 7 else d.year - 1 for d in days})
     result = []
+    score_lookup = None
     for year in seasons:
         season = f"{year}-{str(year + 1)[-2:]}"
         data = get_json(f"https://raw.githubusercontent.com/openfootball/football.json/master/{season}/en.{division}.json")
@@ -254,6 +299,8 @@ def english_league(start, end, *, league, division, id_prefix):
             day, clock = local_instant(match["date"], match.get("time"), "Europe/London")
             if not in_window(day, start, end):
                 continue
+            if score_lookup is None:
+                score_lookup = english_league_results(start, end, division)
             home, away = match["team1"], match["team2"]
             score = match.get("score") or {}
             status = "FT" if score.get("ft") is not None else "NS"
@@ -265,6 +312,14 @@ def english_league(start, end, *, league, division, id_prefix):
             final_score = score.get("ft")
             if isinstance(final_score, (list, tuple)) and len(final_score) == 2:
                 set_final_score(row, final_score[0], final_score[1])
+            espn_row = score_lookup.get(
+                (day, football_name_key(home), football_name_key(away))) if score_lookup else None
+            if espn_row:
+                if espn_row["status"] in ("FT", "LIVE", "PST", "CANC"):
+                    row["status"] = espn_row["status"]
+                for field in ("home_score", "away_score"):
+                    if field in espn_row:
+                        row[field] = espn_row[field]
             result.append(row)
     return result
 
