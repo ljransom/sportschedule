@@ -1,7 +1,7 @@
 {
-  "generated_at_utc": "2026-12-27T06:00:57.087852Z",
+  "generated_at_utc": "2026-12-27T14:40:56.538190Z",
   "window_utc": {
-    "start": "2026-12-27",
+    "start": "2026-12-26",
     "end": "2027-01-02"
   },
   "source": "multi-source",
@@ -39,6 +39,7 @@
   },
   "partial_fallback": true,
   "failed_leagues": [
+    "Boxing",
     "Formula 1"
   ],
   "metadata_warnings": [],
@@ -185,6 +186,434 @@
   },
   "events": [
     {
+      "id": "espn:nba:401909100",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Oklahoma City Thunder at Minnesota Timberwolves",
+      "date_utc": "2026-12-26",
+      "time_utc": "01:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/min.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/okc.png",
+      "home_score": 107,
+      "away_score": 114
+    },
+    {
+      "id": "wrestling:tv:4:2026-12-25",
+      "sport": "Wrestling",
+      "league": "WWE",
+      "title": "WWE SmackDown (usual US TV slot)",
+      "date_utc": "2026-12-26",
+      "time_utc": "01:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": null,
+      "away_logo": null,
+      "schedule_basis": "recurring_tv_slot",
+      "confirmed": false,
+      "network": "USA Network (U.S.)",
+      "source_attribution": "SmackDownOnYou",
+      "source_url": "https://www.wwe.com/shows/week-wwe",
+      "feed_url": "https://smackdownonyou.com/api"
+    },
+    {
+      "id": "nfl:2026_16_LA_SEA",
+      "sport": "NFL",
+      "league": "NFL",
+      "title": "Los Angeles Rams @ Seattle Seahawks",
+      "date_utc": "2026-12-26",
+      "time_utc": "01:15:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/sea.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/lar.png",
+      "home_score": 20,
+      "away_score": 13
+    },
+    {
+      "id": "espn:nba:401909101",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Denver Nuggets at Golden State Warriors",
+      "date_utc": "2026-12-26",
+      "time_utc": "03:30:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/gs.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/den.png",
+      "home_score": 108,
+      "away_score": 116
+    },
+    {
+      "id": "efl-championship:27c643334d74bfd7257b",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Sheffield United FC vs Middlesbrough FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+    },
+    {
+      "id": "efl-championship:a23529d4d2d8a75d5394",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Bolton Wanderers FC vs Burnley FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+    },
+    {
+      "id": "pl:29bf2e5cf86691e4f813",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Aston Villa FC vs Leeds United FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "12:30:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+    },
+    {
+      "id": "efl-championship:1eb202af5105939367f9",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Cardiff City FC vs Millwall FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
+    },
+    {
+      "id": "efl-championship:22901021f11f79f3e9e9",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Charlton Athletic FC vs Southampton FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+    },
+    {
+      "id": "efl-championship:3e3021293ea17f0d5dff",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Lincoln City FC vs West Bromwich Albion FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
+    },
+    {
+      "id": "efl-championship:49ffbdc7b1b5be0dfc1a",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Portsmouth FC vs Watford FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+    },
+    {
+      "id": "efl-championship:61970e9993e3845e9fe4",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Preston North End FC vs Derby County FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
+    },
+    {
+      "id": "efl-championship:76840b68b7c06158063b",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Wolverhampton Wanderers FC vs Swansea City AFC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
+    },
+    {
+      "id": "efl-championship:9356cd0fcbba6bb4b0e6",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Queens Park Rangers FC vs Bristol City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+    },
+    {
+      "id": "efl-championship:99bab17074738d86a892",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Blackburn Rovers FC vs Birmingham City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
+    },
+    {
+      "id": "efl-championship:f9bfcfcb356cd6e89ee8",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "Stoke City FC vs Wrexham AFC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
+    },
+    {
+      "id": "efl-championship:fdd2870f09c7e3c75bf7",
+      "sport": "Football",
+      "league": "EFL Championship",
+      "title": "West Ham United FC vs Norwich City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+    },
+    {
+      "id": "pl:1a0888108f3bab692192",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Ipswich Town FC vs Brentford FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+    },
+    {
+      "id": "pl:3f70303b7fc1c6d16b81",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Everton FC vs Sunderland AFC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+    },
+    {
+      "id": "pl:9c5369e5e866b531d58c",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Fulham FC vs Brighton & Hove Albion FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+    },
+    {
+      "id": "pl:b1b676a8631f7ac1e788",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Tottenham Hotspur FC vs AFC Bournemouth",
+      "date_utc": "2026-12-26",
+      "time_utc": "15:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+    },
+    {
+      "id": "espn:college:football:college-football:401874417",
+      "sport": "American Football",
+      "league": "College Football",
+      "title": "Virginia Cavaliers at Northwestern Wildcats",
+      "date_utc": "2026-12-26",
+      "time_utc": "17:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/77.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/258.png",
+      "home_score": 20,
+      "away_score": 14
+    },
+    {
+      "id": "pl:bd02d79f20376935642a",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Hull City AFC vs Liverpool FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "17:30:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+    },
+    {
+      "id": "espn:nba:401910187",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Portland Trail Blazers at Washington Wizards",
+      "date_utc": "2026-12-26",
+      "time_utc": "18:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/por.png",
+      "home_score": 123,
+      "away_score": 113
+    },
+    {
+      "id": "espn:college:football:college-football:401874418",
+      "sport": "American Football",
+      "league": "College Football",
+      "title": "James Madison Dukes at Pittsburgh Panthers",
+      "date_utc": "2026-12-26",
+      "time_utc": "19:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/221.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/256.png",
+      "home_score": 17,
+      "away_score": 31
+    },
+    {
+      "id": "pl:54a5ec4ce130c818d491",
+      "sport": "Football",
+      "league": "Premier League",
+      "title": "Newcastle United FC vs Manchester City FC",
+      "date_utc": "2026-12-26",
+      "time_utc": "20:00:00",
+      "status": "NS",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+    },
+    {
+      "id": "espn:college:football:college-football:401874419",
+      "sport": "American Football",
+      "league": "College Football",
+      "title": "Illinois Fighting Illini at North Carolina Tar Heels",
+      "date_utc": "2026-12-26",
+      "time_utc": "20:30:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/153.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/356.png",
+      "home_score": 14,
+      "away_score": 35
+    },
+    {
+      "id": "espn:nba:401910188",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Charlotte Hornets at Atlanta Hawks",
+      "date_utc": "2026-12-26",
+      "time_utc": "20:30:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/atl.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/cha.png",
+      "home_score": 107,
+      "away_score": 111
+    },
+    {
+      "id": "nfl:2026_16_CIN_IND",
+      "sport": "NFL",
+      "league": "NFL",
+      "title": "Cincinnati Bengals @ Indianapolis Colts",
+      "date_utc": "2026-12-26",
+      "time_utc": "21:30:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/ind.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/cin.png",
+      "home_score": 23,
+      "away_score": 41
+    },
+    {
+      "id": "espn:nba:401910189",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "Indiana Pacers at Utah Jazz",
+      "date_utc": "2026-12-26",
+      "time_utc": "22:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/utah.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/ind.png",
+      "home_score": 114,
+      "away_score": 118
+    },
+    {
+      "id": "espn:college:football:college-football:401874420",
+      "sport": "American Football",
+      "league": "College Football",
+      "title": "Marshall Thundering Herd at Central Michigan Chippewas",
+      "date_utc": "2026-12-26",
+      "time_utc": "22:30:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2117.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/276.png",
+      "home_score": 24,
+      "away_score": 41
+    },
+    {
+      "id": "espn:nba:401910190",
+      "sport": "Basketball",
+      "league": "NBA",
+      "title": "New Orleans Pelicans at Brooklyn Nets",
+      "date_utc": "2026-12-26",
+      "time_utc": "23:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/bkn.png",
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/no.png",
+      "home_score": 113,
+      "away_score": 110
+    },
+    {
+      "id": "nhl:2026020601",
+      "sport": "Ice Hockey",
+      "league": "NHL",
+      "title": "Tampa Bay Lightning @ Florida Panthers",
+      "date_utc": "2026-12-26",
+      "time_utc": "23:00:00",
+      "status": "FT",
+      "thumb": null,
+      "home_logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg",
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TBL_light.svg",
+      "home_score": 4,
+      "away_score": 1
+    },
+    {
       "id": "boxerbook:23879",
       "sport": "Boxing",
       "league": "Boxing",
@@ -209,7 +638,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/orl.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/tor.png",
+      "home_score": 94,
+      "away_score": 84
     },
     {
       "id": "nhl:2026020602",
@@ -221,7 +652,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NYI_light.svg",
+      "home_score": 5,
+      "away_score": 2
     },
     {
       "id": "nhl:2026020603",
@@ -233,7 +666,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/BUF_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg",
+      "home_score": 5,
+      "away_score": 1
     },
     {
       "id": "nhl:2026020604",
@@ -245,7 +680,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/MTL_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/TOR_light.svg",
+      "home_score": 3,
+      "away_score": 2
     },
     {
       "id": "nhl:2026020606",
@@ -257,7 +694,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/CAR_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
+      "home_score": 8,
+      "away_score": 2
     },
     {
       "id": "nhl:2026020607",
@@ -269,7 +708,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/DET_light.svg",
+      "home_score": 3,
+      "away_score": 1
     },
     {
       "id": "nhl:2026020608",
@@ -281,7 +722,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/WPG_light.svg",
+      "home_score": 2,
+      "away_score": 3
     },
     {
       "id": "espn:college:football:college-football:401874422",
@@ -293,7 +736,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/2116.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/ncaa/500/135.png",
+      "home_score": 24,
+      "away_score": 3
     },
     {
       "id": "wrestling:event:133",
@@ -373,7 +818,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/chi.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/det.png",
+      "home_score": 106,
+      "away_score": 115
     },
     {
       "id": "espn:nba:401910193",
@@ -385,7 +832,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/dal.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/phx.png",
+      "home_score": 117,
+      "away_score": 109
     },
     {
       "id": "nfl:2026_16_WAS_MIN",
@@ -397,7 +846,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/min.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nfl/500/wsh.png",
+      "home_score": 10,
+      "away_score": 17
     },
     {
       "id": "nhl:2026020605",
@@ -409,7 +860,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/WSH_secondary_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/CBJ_light.svg",
+      "home_score": 6,
+      "away_score": 4
     },
     {
       "id": "nhl:2026020609",
@@ -421,7 +874,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/CGY_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VAN_light.svg",
+      "home_score": 2,
+      "away_score": 1
     },
     {
       "id": "nhl:2026020610",
@@ -433,7 +888,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/LAK_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/UTA_light.svg",
+      "home_score": 4,
+      "away_score": 0
     },
     {
       "id": "nhl:2026020611",
@@ -445,7 +902,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg"
+      "away_logo": "https://assets.nhle.com/logos/nhl/svg/VGK_light.svg",
+      "home_score": 4,
+      "away_score": 3
     },
     {
       "id": "espn:nba:401910194",
@@ -457,7 +916,9 @@
       "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/lac.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/mem.png",
+      "home_score": 100,
+      "away_score": 122
     },
     {
       "id": "pl:8999cd73c6d8f124eb2a",
@@ -15210,18 +15671,6 @@
       "conference_metadata_complete": true
     },
     {
-      "id": "nhl:2026020650",
-      "sport": "Ice Hockey",
-      "league": "NHL",
-      "title": "Florida Panthers @ Nashville Predators",
-      "date_utc": "2027-01-01",
-      "time_utc": "19:00:00",
-      "status": "NS",
-      "thumb": null,
-      "home_logo": "https://assets.nhle.com/logos/nhl/svg/NSH_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/FLA_light.svg"
-    },
-    {
       "id": "espn:college:basketball:womens-college-basketball:401903580",
       "sport": "Basketball",
       "league": "Women's College Basketball",
@@ -15396,18 +15845,6 @@
       "conference_metadata_complete": true
     },
     {
-      "id": "nhl:2026020651",
-      "sport": "Ice Hockey",
-      "league": "NHL",
-      "title": "Boston Bruins @ Chicago Blackhawks",
-      "date_utc": "2027-01-01",
-      "time_utc": "20:00:00",
-      "status": "NS",
-      "thumb": null,
-      "home_logo": "https://assets.nhle.com/logos/nhl/svg/CHI_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/BOS_light.svg"
-    },
-    {
       "id": "pl:e697ee0a83dad5cecfc0",
       "sport": "Football",
       "league": "Premier League",
@@ -15519,30 +15956,6 @@
       "conference_metadata_complete": false
     },
     {
-      "id": "nhl:2026020652",
-      "sport": "Ice Hockey",
-      "league": "NHL",
-      "title": "New Jersey Devils @ Anaheim Ducks",
-      "date_utc": "2027-01-01",
-      "time_utc": "21:00:00",
-      "status": "NS",
-      "thumb": null,
-      "home_logo": "https://assets.nhle.com/logos/nhl/svg/ANA_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/NJD_light.svg"
-    },
-    {
-      "id": "nhl:2026020653",
-      "sport": "Ice Hockey",
-      "league": "NHL",
-      "title": "Philadelphia Flyers @ San Jose Sharks",
-      "date_utc": "2027-01-01",
-      "time_utc": "21:00:00",
-      "status": "NS",
-      "thumb": null,
-      "home_logo": "https://assets.nhle.com/logos/nhl/svg/SJS_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/PHI_light.svg"
-    },
-    {
       "id": "espn:college:basketball:womens-college-basketball:401922068",
       "sport": "Basketball",
       "league": "Women's College Basketball",
@@ -15640,18 +16053,6 @@
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/wsh.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/nba/500/scoreboard/sa.png"
-    },
-    {
-      "id": "nhl:2026020654",
-      "sport": "Ice Hockey",
-      "league": "NHL",
-      "title": "Minnesota Wild @ Pittsburgh Penguins",
-      "date_utc": "2027-01-01",
-      "time_utc": "23:00:00",
-      "status": "NS",
-      "thumb": null,
-      "home_logo": "https://assets.nhle.com/logos/nhl/svg/PIT_light.svg",
-      "away_logo": "https://assets.nhle.com/logos/nhl/svg/MIN_light.svg"
     },
     {
       "id": "espn:college:basketball:womens-college-basketball:401903581",
