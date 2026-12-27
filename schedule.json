@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T14:40:56.538190Z",
+  "generated_at_utc": "2026-12-27T14:57:14.459042Z",
   "window_utc": {
     "start": "2026-12-26",
     "end": "2027-01-02"
@@ -252,10 +252,12 @@
       "title": "Sheffield United FC vs Middlesbrough FC",
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/398.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/369.png",
+      "home_score": 1,
+      "away_score": 0
     },
     {
       "id": "efl-championship:a23529d4d2d8a75d5394",
@@ -264,10 +266,12 @@
       "title": "Bolton Wanderers FC vs Burnley FC",
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/358.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/379.png",
+      "home_score": 2,
+      "away_score": 1
     },
     {
       "id": "pl:29bf2e5cf86691e4f813",
@@ -276,10 +280,12 @@
       "title": "Aston Villa FC vs Leeds United FC",
       "date_utc": "2026-12-26",
       "time_utc": "12:30:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/362.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/357.png",
+      "home_score": 2,
+      "away_score": 0
     },
     {
       "id": "efl-championship:1eb202af5105939367f9",
@@ -288,10 +294,12 @@
       "title": "Cardiff City FC vs Millwall FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/347.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/391.png",
+      "home_score": 0,
+      "away_score": 1
     },
     {
       "id": "efl-championship:22901021f11f79f3e9e9",
@@ -300,10 +308,12 @@
       "title": "Charlton Athletic FC vs Southampton FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/372.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/376.png",
+      "home_score": 2,
+      "away_score": 1
     },
     {
       "id": "efl-championship:3e3021293ea17f0d5dff",
@@ -312,10 +322,12 @@
       "title": "Lincoln City FC vs West Bromwich Albion FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/314.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/383.png",
+      "home_score": 0,
+      "away_score": 0
     },
     {
       "id": "efl-championship:49ffbdc7b1b5be0dfc1a",
@@ -324,10 +336,12 @@
       "title": "Portsmouth FC vs Watford FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/385.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/395.png",
+      "home_score": 4,
+      "away_score": 4
     },
     {
       "id": "efl-championship:61970e9993e3845e9fe4",
@@ -336,10 +350,12 @@
       "title": "Preston North End FC vs Derby County FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/394.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/374.png",
+      "home_score": 1,
+      "away_score": 1
     },
     {
       "id": "efl-championship:76840b68b7c06158063b",
@@ -348,10 +364,12 @@
       "title": "Wolverhampton Wanderers FC vs Swansea City AFC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/380.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/318.png",
+      "home_score": 2,
+      "away_score": 2
     },
     {
       "id": "efl-championship:9356cd0fcbba6bb4b0e6",
@@ -360,10 +378,12 @@
       "title": "Queens Park Rangers FC vs Bristol City FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/334.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/333.png",
+      "home_score": 1,
+      "away_score": 1
     },
     {
       "id": "efl-championship:99bab17074738d86a892",
@@ -372,10 +392,12 @@
       "title": "Blackburn Rovers FC vs Birmingham City FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/365.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/392.png",
+      "home_score": 0,
+      "away_score": 2
     },
     {
       "id": "efl-championship:f9bfcfcb356cd6e89ee8",
@@ -384,10 +406,12 @@
       "title": "Stoke City FC vs Wrexham AFC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/336.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/352.png",
+      "home_score": 1,
+      "away_score": 2
     },
     {
       "id": "efl-championship:fdd2870f09c7e3c75bf7",
@@ -396,10 +420,12 @@
       "title": "West Ham United FC vs Norwich City FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/371.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/381.png",
+      "home_score": 1,
+      "away_score": 1
     },
     {
       "id": "pl:1a0888108f3bab692192",
@@ -408,10 +434,12 @@
       "title": "Ipswich Town FC vs Brentford FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/373.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/337.png",
+      "home_score": 0,
+      "away_score": 0
     },
     {
       "id": "pl:3f70303b7fc1c6d16b81",
@@ -420,10 +448,12 @@
       "title": "Everton FC vs Sunderland AFC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/368.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/366.png",
+      "home_score": 0,
+      "away_score": 2
     },
     {
       "id": "pl:9c5369e5e866b531d58c",
@@ -432,10 +462,12 @@
       "title": "Fulham FC vs Brighton & Hove Albion FC",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/370.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/331.png",
+      "home_score": 0,
+      "away_score": 4
     },
     {
       "id": "pl:b1b676a8631f7ac1e788",
@@ -444,10 +476,12 @@
       "title": "Tottenham Hotspur FC vs AFC Bournemouth",
       "date_utc": "2026-12-26",
       "time_utc": "15:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/367.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/349.png",
+      "home_score": 1,
+      "away_score": 0
     },
     {
       "id": "espn:college:football:college-football:401874417",
@@ -470,10 +504,12 @@
       "title": "Hull City AFC vs Liverpool FC",
       "date_utc": "2026-12-26",
       "time_utc": "17:30:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/306.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/364.png",
+      "home_score": 1,
+      "away_score": 1
     },
     {
       "id": "espn:nba:401910187",
@@ -510,10 +546,12 @@
       "title": "Newcastle United FC vs Manchester City FC",
       "date_utc": "2026-12-26",
       "time_utc": "20:00:00",
-      "status": "NS",
+      "status": "FT",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/361.png",
-      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png"
+      "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/382.png",
+      "home_score": 1,
+      "away_score": 2
     },
     {
       "id": "espn:college:football:college-football:401874419",
@@ -927,7 +965,7 @@
       "title": "Coventry City FC vs Chelsea FC",
       "date_utc": "2026-12-27",
       "time_utc": "14:00:00",
-      "status": "NS",
+      "status": "LIVE",
       "thumb": null,
       "home_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/388.png",
       "away_logo": "https://a.espncdn.com/i/teamlogos/soccer/500/363.png"
