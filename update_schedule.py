@@ -1,4 +1,4 @@
-"""Build a seven-day UTC schedule from public, keyless sources. Python 3.12+."""
+"""Build an eight-calendar-day UTC schedule from public, keyless sources. Python 3.12+."""
 from functools import lru_cache, partial
 from html.parser import HTMLParser
 import csv
@@ -122,6 +122,46 @@ def event(key, sport, league, title, day, clock, status="NS"):
     }
 
 
+def score_number(value):
+    """Convert a source score to an integer, preserving valid zero scores."""
+    if isinstance(value, bool) or value is None:
+        return None
+    if isinstance(value, int):
+        return value
+    if isinstance(value, float) and value.is_integer():
+        return int(value)
+    if isinstance(value, str) and re.fullmatch(r"-?\d+", value.strip()):
+        return int(value.strip())
+    return None
+
+
+def set_final_score(row, home_value, away_value):
+    """Set team scores only when the source marks the event final."""
+    if row.get("status") != "FT":
+        return
+    home = score_number(home_value)
+    away = score_number(away_value)
+    if home is not None and away is not None:
+        row["home_score"] = home
+        row["away_score"] = away
+
+
+def espn_final_scores(row, item):
+    """Read final home and away scores from an ESPN team competition."""
+    if row.get("status") != "FT":
+        return
+    for competition in item.get("competitions") or []:
+        scores = {}
+        for competitor in competition.get("competitors") or []:
+            side = competitor.get("homeAway")
+            if side in ("home", "away"):
+                scores[side] = competitor.get("score")
+        if "home" in scores and "away" in scores:
+            set_final_score(row, scores["home"], scores["away"])
+            if "home_score" in row:
+                return
+
+
 def logo_url(value):
     """Accept HTTPS image URLs supplied by a schedule source."""
     return value if isinstance(value, str) and value.startswith("https://") else None
@@ -222,6 +262,9 @@ def english_league(start, end, *, league, division, id_prefix):
             logos = football_team_logos(division)
             row.update(home_logo=logos.get(football_name_key(home)),
                        away_logo=logos.get(football_name_key(away)))
+            final_score = score.get("ft")
+            if isinstance(final_score, (list, tuple)) and len(final_score) == 2:
+                set_final_score(row, final_score[0], final_score[1])
             result.append(row)
     return result
 
@@ -284,9 +327,12 @@ def nfl(start, end):
             continue
         away, home = row["away_team"], row["home_team"]
         title = f"{NFL_TEAMS.get(away, away)} @ {NFL_TEAMS.get(home, home)}"
-        status = "FT" if row["home_score"] and row["away_score"] else "NS"
+        has_scores = all(row.get(side + "_score") not in ("", None)
+                         for side in ("home", "away"))
+        status = "FT" if has_scores else "NS"
         item = event("nfl:" + row["game_id"], "NFL", "NFL", title, day, clock, status)
         item.update(home_logo=nfl_team_logo(home, logos), away_logo=nfl_team_logo(away, logos))
+        set_final_score(item, row.get("home_score"), row.get("away_score"))
         result.append(item)
     return result
 
@@ -404,6 +450,8 @@ def nhl(start, end):
                                    utc_day, clock, status)
                 found[key].update(home_logo=logo_url(game["homeTeam"].get("logo")),
                                   away_logo=logo_url(game["awayTeam"].get("logo")))
+                set_final_score(found[key], game["homeTeam"].get("score"),
+                                game["awayTeam"].get("score"))
     return list(found.values())
 
 
@@ -448,6 +496,8 @@ def espn_monthly(start, end, sport_path, league, sport, prefix):
             found[key] = event(key, sport, league, item["name"], utc_day, clock,
                                espn_status(item))
             espn_team_logos(found[key], item)
+            if league == "NBA":
+                espn_final_scores(found[key], item)
     return list(found.values())
 
 
@@ -535,6 +585,7 @@ def mlb(start, end):
             away, home = teams["away"]["team"]["name"], teams["home"]["team"]["name"]
             key = "mlb:" + str(game["gamePk"])
             found[key] = event(key, "Baseball", "MLB", f"{away} @ {home}", utc_day, clock, status)
+            set_final_score(found[key], teams["home"].get("score"), teams["away"].get("score"))
             for side in ("home", "away"):
                 team_id = (teams[side].get("team") or {}).get("id")
                 if isinstance(team_id, int) and team_id > 0:
@@ -700,6 +751,7 @@ def college_scoreboard(start, end, *, path, league, sport, group=None):
             key = f"espn:college:{path.replace('/', ':')}:{item['id']}"
             row = event(key, sport, league, item["name"], utc_day, clock, espn_status(item))
             espn_team_logos(row, item)
+            espn_final_scores(row, item)
             if path in BASKETBALL_PATHS:
                 season_year = (item.get("season") or {}).get("year")
                 if not isinstance(season_year, int):
@@ -751,6 +803,29 @@ def tennis_competitor(competitor):
             or competitor.get("displayName") or "TBD")
 
 
+def tennis_final_scores(row, competitors):
+    """Store tennis match scores as sets won and the per-set game scores."""
+    if row.get("status") != "FT" or len(competitors) < 2:
+        return
+    home = next((c for c in competitors if c.get("homeAway") == "home"), competitors[0])
+    away = next((c for c in competitors if c.get("homeAway") == "away"), competitors[1])
+    home_lines = home.get("linescores") or []
+    away_lines = away.get("linescores") or []
+    home_sets = [score_number(line.get("value")) for line in home_lines]
+    away_sets = [score_number(line.get("value")) for line in away_lines]
+    if home_sets and len(home_sets) == len(away_sets) and all(
+            value is not None for value in home_sets + away_sets):
+        row["home_set_scores"] = home_sets
+        row["away_set_scores"] = away_sets
+        if all(isinstance(line.get("winner"), bool) for line in home_lines):
+            row["home_score"] = sum(line.get("winner") is True for line in home_lines)
+            row["away_score"] = sum(line.get("winner") is True for line in away_lines)
+        else:
+            set_final_score(row, home.get("score"), away.get("score"))
+        return
+    set_final_score(row, home.get("score"), away.get("score"))
+
+
 def tennis_tour(start, end, *, tour, league):
     found = {}
     for tournament in espn_months(start, end, f"tennis/{tour}"):
@@ -784,6 +859,7 @@ def tennis_tour(start, end, *, tour, league):
                 key = f"espn:tennis:{tour}:{tournament['id']}:{match['id']}"
                 clock = dt.strftime("%H:%M:%S") if match.get("timeValid", True) else None
                 found[key] = event(key, "Tennis", league, title, utc_day, clock, espn_status(match))
+                tennis_final_scores(found[key], competitors)
                 matches_in_window = True
         if not matches_in_window:
             key = f"espn:tennis:{tour}:{tournament['id']}:window"
@@ -1244,7 +1320,8 @@ def main():
     METADATA_WARNINGS.clear()
     basketball_conferences.cache_clear()
     now = datetime.now(UTC)
-    start, end = now.date(), now.date() + timedelta(days=6)
+    # Include yesterday and the next six UTC dates, for eight dates total.
+    start, end = now.date() - timedelta(days=1), now.date() + timedelta(days=6)
     events, failed = [], []
     for league, fetch in FETCHERS.items():
         try:
