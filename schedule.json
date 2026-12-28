@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-28T06:00:52.829956Z",
+  "generated_at_utc": "2026-12-28T14:29:28.961717Z",
   "window_utc": {
     "start": "2026-12-27",
     "end": "2027-01-03"
@@ -15,6 +15,9 @@
     "UFC": "https://www.espn.com/mma/league/_/name/ufc",
     "NHL": "https://www.nhl.com/",
     "NBA": "https://www.espn.com/nba/",
+    "PFL": "https://pflmma.com/events",
+    "ONE Championship": "https://www.onefc.com/events/",
+    "BKFC": "https://www.bkfc.com/events",
     "MLB": "https://statsapi.mlb.com/",
     "College Football": "https://www.espn.com/college-football/",
     "Men's College Basketball": "https://www.espn.com/mens-college-basketball/",
