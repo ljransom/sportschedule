@@ -30,6 +30,9 @@ SOURCES = {
     "NASCAR Cup Series": "https://www.nascar.com/",
     "UFC": "https://www.espn.com/mma/league/_/name/ufc",
     "NHL": "https://www.nhl.com/", "NBA": "https://www.espn.com/nba/",
+    "PFL": "https://pflmma.com/events",
+    "ONE Championship": "https://www.onefc.com/events/",
+    "BKFC": "https://www.bkfc.com/events",
 }
 NFL_URL = "https://raw.githubusercontent.com/nflverse/nfldata/master/data/games.csv"
 MOTO_URL = "https://api.motogp.pulselive.com/motogp/v1/events?seasonYear={year}"
@@ -1346,9 +1349,404 @@ SOURCES.update({
 })
 
 
+
+class PFLPageParser(HTMLParser):
+    """Read event cards from PFL's public events page."""
+    def __init__(self):
+        super().__init__()
+        self.div_depth = 0
+        self.card = None
+        self.card_depth = None
+        self.capture = None
+        self.cards = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "div":
+            self.div_depth += 1
+            if "event-hub" in classes:
+                self.card = {"date_label": "", "time_label": "", "title": "",
+                             "venue": "", "url": "", "button": ""}
+                self.card_depth = self.div_depth
+        if self.card is None:
+            return
+        if tag == "a" and "/event/" in (attrs.get("href") or ""):
+            href = attrs["href"]
+            self.card["url"] = href if href.startswith("http") else "https://pflmma.com" + href
+            self.capture = (tag, "button")
+        elif tag == "h6":
+            field = "date_label" if not self.card["date_label"] else "time_label"
+            self.capture = (tag, field)
+        elif tag == "h3":
+            self.capture = (tag, "title")
+        elif tag == "p" and "mb-4" in classes:
+            self.capture = (tag, "venue")
+
+    def handle_data(self, data):
+        if self.card is not None and self.capture:
+            tag, field = self.capture
+            self.card[field] += data
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            self.capture = None
+        if tag == "div" and self.card is not None and self.div_depth == self.card_depth:
+            if self.card.get("title") and self.card.get("date_label"):
+                self.cards.append({key: value.strip() for key, value in self.card.items()})
+            self.card = None
+            self.card_depth = None
+        if tag == "div":
+            self.div_depth = max(0, self.div_depth - 1)
+
+
+class ONEEventsParser(HTMLParser):
+    """Read event name, UTC timestamp and venue from ONE's events page."""
+    def __init__(self):
+        super().__init__()
+        self.div_depth = 0
+        self.card = None
+        self.card_depth = None
+        self.capture = None
+        self.cards = []
+        self.past_events = False
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "div":
+            self.div_depth += 1
+            if "simple-post-card" in classes and "is-event" in classes:
+                self.card = {"title": "", "venue": "", "timestamp": "",
+                             "url": "", "past": self.past_events}
+                self.card_depth = self.div_depth
+        if self.card is not None:
+            if tag == "div" and attrs.get("data-timestamp"):
+                self.card["timestamp"] = attrs["data-timestamp"]
+            if tag == "div" and "location" in classes:
+                self.capture = (tag, "venue")
+            elif tag == "h3":
+                self.capture = (tag, "title")
+            elif tag == "span" and "title" in classes and not self.card["title"]:
+                self.capture = (tag, "title")
+            if tag == "a" and "/events/" in (attrs.get("href") or "") and not self.card["url"]:
+                href = attrs["href"]
+                self.card["url"] = href if href.startswith("http") else "https://www.onefc.com" + href
+        elif tag in ("h2", "h3"):
+            self.capture = (tag, "page_heading")
+
+    def handle_data(self, data):
+        if self.capture:
+            tag, field = self.capture
+            if field == "page_heading":
+                self._heading = getattr(self, "_heading", "") + data
+            elif self.card is not None:
+                self.card[field] += data
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            if self.capture[1] == "page_heading":
+                heading = getattr(self, "_heading", "").strip().casefold()
+                if heading == "past events":
+                    self.past_events = True
+                elif heading in ("upcoming events", "next event"):
+                    self.past_events = False
+                self._heading = ""
+            self.capture = None
+        if tag == "div" and self.card is not None and self.div_depth == self.card_depth:
+            if self.card.get("title") and self.card.get("timestamp"):
+                self.cards.append(dict(self.card))
+            self.card = None
+            self.card_depth = None
+        if tag == "div":
+            self.div_depth = max(0, self.div_depth - 1)
+
+
+class BKFCEventsParser(HTMLParser):
+    """Read event cards from BKFC's public upcoming-events page."""
+    def __init__(self):
+        super().__init__()
+        self.div_depth = 0
+        self.card = None
+        self.card_depth = None
+        self.location_depth = None
+        self.capture = None
+        self.cards = []
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        classes = set((attrs.get("class") or "").split())
+        if tag == "div":
+            self.div_depth += 1
+            if "events_item" in classes and attrs.get("role") == "listitem":
+                self.card = {"title": "", "date_label": "", "local_datetime": "",
+                             "venue": "", "url": ""}
+                self.card_depth = self.div_depth
+            elif self.card is not None and "events_card_location" in classes:
+                self.location_depth = self.div_depth
+            elif self.card is not None and any(c.startswith("events_card_location-") for c in classes):
+                self.location_depth = self.div_depth - 1
+        if self.card is None:
+            return
+        if tag == "p" and "events_card_date" in classes:
+            self.capture = (tag, "date_label")
+        elif tag == "div" and "data-event-date-est" in attrs:
+            self.capture = (tag, "local_datetime")
+        elif tag == "p" and self.location_depth is not None:
+            self.capture = (tag, "venue")
+        if tag == "a":
+            href = attrs.get("href") or ""
+            if "/events/" in href:
+                if not self.card["url"]:
+                    self.card["url"] = href if href.startswith("http") else "https://www.bkfc.com" + href
+                if not self.card["title"]:
+                    self.card["title"] = (attrs.get("data-event-context")
+                                          or attrs.get("data-event-label")
+                                          or attrs.get("aria-label") or "").strip()
+
+    def handle_data(self, data):
+        if self.card is not None and self.capture:
+            self.card[self.capture[1]] += data
+
+    def handle_endtag(self, tag):
+        if self.capture and tag == self.capture[0]:
+            self.capture = None
+        if tag == "div" and self.card is not None:
+            if self.location_depth == self.div_depth:
+                self.location_depth = None
+            if self.div_depth == self.card_depth:
+                if self.card.get("date_label") and self.card.get("title"):
+                    self.cards.append({key: value.strip() for key, value in self.card.items()})
+                self.card = None
+                self.card_depth = None
+                self.location_depth = None
+        if tag == "div":
+            self.div_depth = max(0, self.div_depth - 1)
+
+
+def event_date_near_window(label, start, end, year_hint=None):
+    """Parse a date with no year by selecting the nearby calendar year."""
+    label = " ".join((label or "").split()).strip()
+    if not label:
+        return None
+    label = re.sub(r"^[A-Za-z]{3,9},?\s+", "", label)
+    for fmt in ("%B %d, %Y", "%b %d, %Y", "%Y-%m-%d"):
+        try:
+            parsed = datetime.strptime(label, fmt).date()
+            if start - timedelta(days=1) <= parsed <= end + timedelta(days=1):
+                return parsed
+            return None
+        except ValueError:
+            pass
+    formats = ("%B %d", "%b %d")
+    years = [year_hint] if year_hint else range(start.year - 1, end.year + 2)
+    candidates = []
+    for year in years:
+        if year is None:
+            continue
+        for fmt in formats:
+            try:
+                parsed = datetime.strptime(f"{label} {year}", fmt + " %Y").date()
+                if start - timedelta(days=1) <= parsed <= end + timedelta(days=1):
+                    candidates.append(parsed)
+                break
+            except ValueError:
+                pass
+    return candidates[0] if len(set(candidates)) == 1 else None
+
+
+PFL_TIMEZONES = {
+    "ET": "America/New_York", "EDT": "America/New_York", "EST": "America/New_York",
+    "CT": "America/Chicago", "CDT": "America/Chicago", "CST": "America/Chicago",
+    "MT": "America/Denver", "MDT": "America/Denver", "MST": "America/Denver",
+    "PT": "America/Los_Angeles", "PDT": "America/Los_Angeles", "PST": "America/Los_Angeles",
+    "AST": "Asia/Riyadh", "CAT": "Africa/Harare", "SAST": "Africa/Johannesburg",
+    "ICT": "Asia/Bangkok", "JST": "Asia/Tokyo", "UTC": "UTC", "GMT": "UTC",
+}
+
+
+def pfl_start_time(label, local_day):
+    """Convert PFL's labeled main-card start time to UTC."""
+    parts = (label or "").split("|")
+    text = parts[-1] if len(parts) > 1 else (label or "")
+    match = re.search(r"(?i)\b(\d{1,2})(?::(\d{2}))?\s*([ap])m\s*([A-Z]{2,5})\b", text)
+    if not match:
+        return None
+    zone = PFL_TIMEZONES.get(match.group(4).upper())
+    if not zone:
+        return None
+    hour = int(match.group(1)) % 12 + (12 if match.group(3).lower() == "p" else 0)
+    minute = int(match.group(2) or 0)
+    local = datetime.combine(local_day, datetime.min.time()).replace(
+        hour=hour, minute=minute, tzinfo=ZoneInfo(zone))
+    if local.utcoffset() != local.replace(fold=1).utcoffset():
+        return None
+    instant = local.astimezone(UTC)
+    return instant.date().isoformat(), instant.strftime("%H:%M:%S"), zone
+
+
+def bkfc_timezone(venue):
+    """Return a venue timezone where the public listing identifies it."""
+    value = (venue or "").upper()
+    if re.search(r"\b(?:UK|UNITED KINGDOM|SHEFFIELD)\b", value):
+        return "Europe/London"
+    if "BAHAMAS" in value:
+        return "America/Nassau"
+    if "ITALY" in value or "MILAN" in value:
+        return "Europe/Rome"
+    state = re.search(r",\s*([A-Z]{2})\s*$", value)
+    if state:
+        state_zones = {
+            **US_STATE_ZONES,
+            "AZ": "America/Phoenix", "CA": "America/Los_Angeles",
+            "CO": "America/Denver", "FL": "America/New_York",
+            "NV": "America/Los_Angeles", "OR": "America/Los_Angeles",
+            "TX": "America/Chicago",
+        }
+        return state_zones.get(state.group(1))
+    return None
+
+
+def event_listing_row(key, sport, league, title, day, clock, venue, source, source_url):
+    row = event(key, sport, league, title, day, clock, "NS")
+    row.update({
+        "schedule_basis": "official_event_listing",
+        "source_attribution": source,
+        "source_url": source_url,
+    })
+    if venue:
+        row["venue"] = venue
+    return row
+
+
+def pfl_events(start, end):
+    html = get_text("https://pflmma.com/events")
+    if "event-hub" not in html:
+        raise ValueError("Unexpected PFL events page")
+    parser = PFLPageParser()
+    parser.feed(html)
+    if not parser.cards:
+        raise ValueError("No PFL event cards found")
+    found = {}
+    for card in parser.cards:
+        hint = None
+        year_match = re.search(r"20\d{2}", card.get("url") or "")
+        if year_match:
+            hint = int(year_match.group())
+        local_day = event_date_near_window(card.get("date_label"), start, end, hint)
+        if local_day is None:
+            continue
+        instant = pfl_start_time(card.get("time_label"), local_day)
+        zone = None
+        if instant:
+            day, clock, zone = instant
+        else:
+            day, clock = local_day.isoformat(), None
+        if not in_window(day, start, end):
+            continue
+        key = "pfl:" + stable_id(card.get("url"), card.get("title"), day)
+        status = "FT" if "result" in card.get("button", "").casefold() else "NS"
+        row = event_listing_row(key, "MMA", "PFL", card["title"], day, clock,
+                                card.get("venue"), "PFL", card.get("url") or "https://pflmma.com/events")
+        row["status"] = status
+        row["organizer_local_date"] = local_day.isoformat()
+        if zone:
+            row["venue_timezone"] = zone
+        if card.get("time_label"):
+            row["organizer_time_label"] = card["time_label"]
+        if not instant:
+            row["date_basis"] = "organizer_local_date"
+        found[key] = row
+    return list(found.values())
+
+
+def one_events(start, end):
+    html = get_text("https://www.onefc.com/events/")
+    if "data-timestamp" not in html:
+        raise ValueError("Unexpected ONE Championship events page")
+    parser = ONEEventsParser()
+    parser.feed(html)
+    if not parser.cards:
+        raise ValueError("No ONE Championship event cards found")
+    found = {}
+    for card in parser.cards:
+        try:
+            instant = datetime.fromtimestamp(int(card["timestamp"]), UTC)
+        except (ValueError, TypeError, OverflowError, OSError):
+            continue
+        day = instant.date().isoformat()
+        if not in_window(day, start, end):
+            continue
+        key = "one:" + stable_id(card.get("url"), card.get("title"), day)
+        row = event_listing_row(key, "Combat Sports", "ONE Championship",
+                                card["title"].strip(), day, instant.strftime("%H:%M:%S"),
+                                card.get("venue"), "ONE Championship",
+                                card.get("url") or "https://www.onefc.com/events/")
+        if card.get("past"):
+            row["status"] = "FT"
+        found[key] = row
+    return list(found.values())
+
+
+def bkfc_events(start, end):
+    html = get_text("https://www.bkfc.com/events")
+    if "data-event-date-est" not in html:
+        raise ValueError("Unexpected BKFC events page")
+    parser = BKFCEventsParser()
+    parser.feed(html)
+    if not parser.cards:
+        raise ValueError("No BKFC event cards found")
+    found = {}
+    for card in parser.cards:
+        try:
+            local = datetime.strptime(card["local_datetime"].strip(), "%B %d, %Y %I:%M %p")
+        except (ValueError, KeyError):
+            try:
+                local = datetime.strptime(card["date_label"].strip(), "%B %d, %Y")
+            except (ValueError, KeyError):
+                continue
+        venue = card.get("venue") or None
+        zone = bkfc_timezone(venue)
+        if local.time() != datetime.min.time() and zone:
+            local = local.replace(tzinfo=ZoneInfo(zone))
+            if local.utcoffset() != local.replace(fold=1).utcoffset():
+                day, clock = local.date().isoformat(), None
+                instant_data = None
+            else:
+                instant = local.astimezone(UTC)
+                day, clock = instant.date().isoformat(), instant.strftime("%H:%M:%S")
+                instant_data = True
+        else:
+            day, clock = local.date().isoformat(), None
+            instant_data = None
+        if not in_window(day, start, end):
+            continue
+        key = "bkfc:" + stable_id(card.get("url"), card.get("title"), day)
+        row = event_listing_row(key, "Bare Knuckle Boxing", "BKFC", card["title"],
+                                day, clock, venue, "BKFC",
+                                card.get("url") or "https://www.bkfc.com/events")
+        if instant_data is None:
+            row["date_basis"] = "organizer_local_date"
+        if zone:
+            row["venue_timezone"] = zone
+        if card.get("local_datetime"):
+            row["organizer_time_label"] = card["local_datetime"]
+        row["organizer_local_date"] = local.date().isoformat()
+        found[key] = row
+    return list(found.values())
+
+
+SOURCES.update({
+    "PFL": "https://pflmma.com/events",
+    "ONE Championship": "https://www.onefc.com/events/",
+    "BKFC": "https://www.bkfc.com/events",
+})
+
+
 FETCHERS = {
     "Premier League": premier_league, "EFL Championship": efl_championship, "NFL": nfl,
     "Boxing": boxing,
+    "PFL": pfl_events, "ONE Championship": one_events, "BKFC": bkfc_events,
     "ROH TV": partial(roh_tvmaze, show_id=25153, group="ROH TV"),
     "ROH PPV": partial(roh_tvmaze, show_id=50187, group="ROH PPV"),
     **{name: partial(wrestling, league=name) for name in ("WWE", "WWE NXT", "AEW", "TNA", "ROH")},
